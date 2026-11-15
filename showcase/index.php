@@ -17,107 +17,117 @@ new_render_header(
           A chance for NJIT students to share what they have been building, 
           see what others are doing, and share their interests in all areas of computing.
         </p>
-        <p style="margin: 0 0 1.35rem; font-size: 1.05rem; line-height: 1.55; color: #333;">
+        <p style="margin: 0 0 0.85rem; font-size: 1.05rem; line-height: 1.55; color: #333;">
           We are inviting student presenters to give short talks or live demos, 
           then hang out for questions, comments, and networking. 
           Hosted by IHEARTCOMPUTER (IHC), an NJIT ACM special interest group.
         </p>
-        <p style="margin: 0 0 1.35rem; font-size: 1.05rem; line-height: 1.55; color: #333;">
-          We want to see things you have built for school, clubs, hackathons, research, business or just fun.
-          Works in progress, theoretical demos, hands-on showcases are all welcome.
+        <p style="margin: 0 0 1.75rem; font-size: 1.05rem; line-height: 1.55; color: #333;">
+          We want to see things you have built for school, clubs, hackathons, research, business, or just fun.
+          Works in progress, theoretical demos, and hands-on showcases are all welcome.
         </p>
-        <p style="margin: 0 0 1.35rem; font-size: 1.05rem; line-height: 1.55; color: #333;">
-          Please apply and feel free to reach out on discord with any questions!
-        </p>
+      </section>
 
-        <div class="row" style="justify-content: flex-start; gap: 1rem 1.25rem; margin-bottom: 1.75rem;">
-          <a class="btn" href="https://docs.google.com/forms/d/18kNCcA1zjjEMbY5tCaraGdbp_tCdZcyRofkQXqlH9bU/viewform" target="_blank" rel="noopener noreferrer">apply to present →</a>
-          <a class="upper blue" href="/discord" style="font-size: 0.85rem;">join our discord →</a>
+      <section style="margin-bottom: 2.5rem;">
+        <div class="row" style="align-items: baseline; margin-bottom: 1rem;">
+          <h2 class="h2">presenters</h2>
         </div>
-
-        <div class="row" style="align-items: baseline; margin-bottom: 0.75rem;">
-          <h2 class="h2">deadlines</h2>
-        </div>
-        <ul class="list" style="margin-bottom: 1.5rem;">
+        <ul class="list" style="margin-bottom: 0;">
           <li>
             <div class="list-row list-row-timeline">
-              <span class="list-num upper" style="font-size: 0.95rem;">now</span>
-              <strong class="list-title upper" style="display: block; font-size: 1.05rem; line-height: 1.25;">Applications open</strong>
-              <span class="list-body" style="font-size: 0.95rem; color: #333;">Submit the presenter form anytime</span>
+              <span class="list-num" style="font-size: 0.95rem;">2:30</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Ryan Alport</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">Intro</span>
             </div>
           </li>
           <li>
             <div class="list-row list-row-timeline">
-              <span class="list-num upper red" style="font-size: 0.95rem;">Nov 8</span>
-              <strong class="list-title upper" style="display: block; font-size: 1.05rem; line-height: 1.25;">Apply to present</strong>
-              <span class="list-body" style="font-size: 0.95rem; color: #333;">Deadline to apply for a speaking / demo slot (Sun Nov 8, 11:59 PM)</span>
+              <span class="list-num" style="font-size: 0.95rem;">2:50</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">David Nweze</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">Does Rest Win NBA Games?<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">An end-to-end data pipeline and Tableau dashboard on how rest affects NBA results, using 10 seasons and 24,000 team-games.</span></span>
             </div>
           </li>
           <li>
             <div class="list-row list-row-timeline">
-              <span class="list-num upper" style="font-size: 0.95rem;">Nov 10</span>
-              <strong class="list-title upper" style="display: block; font-size: 1.05rem; line-height: 1.25;">Presenters notified</strong>
-              <span class="list-body" style="font-size: 0.95rem; color: #333;">Selected presenters notified</span>
+              <span class="list-num" style="font-size: 0.95rem;">3:00</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Armen Deroian</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">NJIT RockSat Team<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">Stella II, a modular dual-stage suborbital platform with a deployable CUBE payload and attitude control.</span></span>
             </div>
           </li>
           <li>
             <div class="list-row list-row-timeline">
-              <span class="list-num upper" style="font-size: 0.95rem;">Nov 11</span>
-              <strong class="list-title upper" style="display: block; font-size: 1.05rem; line-height: 1.25;">Confirmations due</strong>
-              <span class="list-body" style="font-size: 0.95rem; color: #333;">Confirmations due 5 PM; schedule posted by 11:59 PM</span>
+              <span class="list-num" style="font-size: 0.95rem;">3:15</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Brandon Howe</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">Generalized Inoculation Prompting<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">Active research on setups that prevent models from learning bad behavior regardless of their training material.</span></span>
             </div>
           </li>
           <li>
             <div class="list-row list-row-timeline">
-              <span class="list-num upper" style="font-size: 0.95rem;">Nov 18</span>
-              <strong class="list-title upper" style="display: block; font-size: 1.05rem; line-height: 1.25;">Showcase day</strong>
-              <span class="list-body" style="font-size: 0.95rem; color: #333;">2:30–6:00 PM ET · GITC 4402</span>
+              <span class="list-num" style="font-size: 0.95rem;">3:30</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Jivitesh Duddu</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">Portfolio<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">Poems, games, artworks, UI designs, and more.</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="list-row list-row-timeline">
+              <span class="list-num" style="font-size: 0.95rem;">3:45</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Nick Columbus</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">Eternal Bloom Video Game<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">Active development of a video game being built by a startup.</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="list-row list-row-timeline">
+              <span class="list-num" style="font-size: 0.95rem;">4:00</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Jimmy Silva</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">Memory Forensics<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">A look at what memory forensics is and how it helps with DFIR and malware analysis, plus a challenge from SpookyCTF 2026.</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="list-row list-row-timeline">
+              <span class="list-num" style="font-size: 0.95rem;">4:15</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Graham Beyer</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">Self-Hosting Using Proxmox<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">Using Proxmox on a home server to self-host Minecraft servers, websites, a personal movie library, and more.</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="list-row list-row-timeline">
+              <span class="list-num" style="font-size: 0.95rem;">4:30</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Bavan Divaaniaazar</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">HPC Hub<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">An app that puts every supercomputer you have access to in one place: nodes, terminals, Slurm jobs, files, and allocation usage.</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="list-row list-row-timeline">
+              <span class="list-num" style="font-size: 0.95rem;">4:45</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Carl Furtado</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">Simulating Human-Like User Input<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">Generating mouse trajectories and keyboard patterns that look human, not machine-controlled.</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="list-row list-row-timeline">
+              <span class="list-num" style="font-size: 0.95rem;">5:00</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Dan Emerle</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">VST Playground<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">A from-scratch virtual synth instrument in C++ with the JUCE framework.</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="list-row list-row-timeline">
+              <span class="list-num" style="font-size: 0.95rem;">5:15</span>
+              <strong class="list-title" style="display: block; font-size: 1.05rem; line-height: 1.25;">Aidan Lowell</strong>
+              <span class="list-body" style="font-size: 0.95rem; color: #333;">DeckSense and Vibe Coding<br><span class="muted" style="font-size: 0.85rem; font-weight: normal;">DeckSense.app, a live app in active development and how to push code with AI.</span></span>
             </div>
           </li>
         </ul>
       </section>
 
       <section style="margin-bottom: 2.25rem;">
-        <div class="row" style="align-items: baseline; margin-bottom: 1rem;">
-          <h2 class="h2">schedule</h2>
+        <p style="margin: 0 0 1.15rem; font-size: 1.05rem; line-height: 1.55; color: #333;">
+          Please apply and feel free to reach out on Discord with any questions!
+        </p>
+        <div class="row" style="justify-content: flex-start; gap: 1rem 1.25rem;">
+          <a class="btn" href="https://docs.google.com/forms/d/18kNCcA1zjjEMbY5tCaraGdbp_tCdZcyRofkQXqlH9bU/viewform" target="_blank" rel="noopener noreferrer">apply to present →</a>
+          <a class="upper blue" href="/discord" style="font-size: 0.85rem;">join our discord →</a>
         </div>
-        <ul class="list">
-          <li>
-            <div class="list-row list-row-timeline">
-              <span class="list-num upper" style="font-size: 0.95rem;">2:30</span>
-              <strong class="list-title upper" style="display: block; font-size: 1.05rem; line-height: 1.25;">Arrival &amp; check-in</strong>
-              <span class="list-body" style="font-size: 0.95rem; color: #333;">Arrival, check-in, and quick setup (until 2:45)</span>
-            </div>
-          </li>
-          <li>
-            <div class="list-row list-row-timeline">
-              <span class="list-num upper" style="font-size: 0.95rem;">2:45</span>
-              <strong class="list-title upper" style="display: block; font-size: 1.05rem; line-height: 1.25;">Welcome</strong>
-              <span class="list-body" style="font-size: 0.95rem; color: #333;">Intro from IHC (until 3:00)</span>
-            </div>
-          </li>
-          <li>
-            <div class="list-row list-row-timeline">
-              <span class="list-num upper" style="font-size: 0.95rem;">3:00</span>
-              <strong class="list-title upper" style="display: block; font-size: 1.05rem; line-height: 1.25;">Presentations</strong>
-              <span class="list-body" style="font-size: 0.95rem; color: #333;">Scheduled student talks and demos, with short changeovers (until 5:00)</span>
-            </div>
-          </li>
-          <li>
-            <div class="list-row list-row-timeline">
-              <span class="list-num upper" style="font-size: 0.95rem;">5:00</span>
-              <strong class="list-title upper" style="display: block; font-size: 1.05rem; line-height: 1.25;">Hang out!</strong>
-              <span class="list-body" style="font-size: 0.95rem; color: #333;">Informal project talk, questions, networking (until 5:30)</span>
-            </div>
-          </li>
-          <li>
-            <div class="list-row list-row-timeline">
-              <span class="list-num upper" style="font-size: 0.95rem;">5:30</span>
-              <strong class="list-title upper" style="display: block; font-size: 1.05rem; line-height: 1.25;">Closing</strong>
-              <span class="list-body" style="font-size: 0.95rem; color: #333;">Follow-ups and wrap (until 6:00)</span>
-            </div>
-          </li>
-        </ul>
       </section>
 
       <section style="margin-bottom: 2.25rem;">
@@ -127,7 +137,7 @@ new_render_header(
         <div class="list faq">
           <details>
             <summary class="upper">What medium can my presentation be?</summary>
-            <p>Anything. Slides, a live demo, interactive, hardware on the table, video, whatever you want as long as you don't make a mess and you can get through it in time.</p>
+            <p>Anything. Slides, a live demo, interactive, hardware on the table, video, whatever you want, as long as you don't make a mess and you can get through it in time.</p>
           </details>
           <details>
             <summary class="upper">How long is each talk?</summary>
@@ -135,11 +145,11 @@ new_render_header(
           </details>
           <details>
             <summary class="upper">Can you guys help me?</summary>
-            <p>Sure! hit us on <a href="/discord">Discord</a> and lets set it up! We are also planning to run a few office hours types of workshops prior to the showcase. We hope to give out some good advice and ideas for how to do good technical presentations there.</p>
+            <p>Sure! Hit us on <a href="/discord">Discord</a> and let's set it up! We are also planning to run a few office hours types of workshops prior to the showcase. We hope to give out some good advice and ideas for how to do good technical presentations there.</p>
           </details>
           <details>
             <summary class="upper">Does my project need to be finished?</summary>
-            <p>No. Works in progress, prototypes, unfinished research are all cool. As long as you can turn it into a compelling showcase, bring it on.</p>
+            <p>No. Works in progress, prototypes, and unfinished research are all cool. As long as you can turn it into a compelling showcase, bring it on.</p>
           </details>
           <details>
             <summary class="upper">Who can apply?</summary>
@@ -147,15 +157,15 @@ new_render_header(
           </details>
           <details>
             <summary class="upper">What kinds of stuff are people presenting?</summary>
-            <p>Software, hardware, games, research, AI, startups, design / art, coursework, club projects, hackathon builds, there are really no rules, we just want to see the cool things people are working on.</p>
+            <p>Software, hardware, games, research, AI, startups, design / art, coursework, club projects, hackathon builds—there are really no rules. We just want to see the cool things people are working on.</p>
           </details>
           <details>
             <summary class="upper">Do I have to stay the whole time?</summary>
-            <p>You need to be available for your speaking window. Staying for more talks and hangout time is encouraged and respectful but if you have to go, its alright.</p>
+            <p>You need to be available for your speaking window. Staying for more talks and hangout time is encouraged and respectful, but if you have to go, it's alright.</p>
           </details>
           <details>
             <summary class="upper">Does applying guarantee my spot?</summary>
-            <p>If we had infinite time, everyone could talk as long as they wanted. Sadly, we don't. We will notify selected presenters after the Nov 8 deadline if we select them. If there is a lot of demand and people enjoy the event, we will do another and anyone who didn't get selected the first time is first on deck!</p>
+            <p>If we had infinite time, everyone could talk as long as they wanted. Sadly, we don't. We will notify selected presenters after the Nov 8 deadline if we select them. If there is a lot of demand and people enjoy the event, we will do another, and anyone who didn't get selected the first time is first on deck!</p>
           </details>
           <details>
             <summary class="upper">I have a question / weird idea. Who do I ask?</summary>
