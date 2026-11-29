@@ -27,15 +27,14 @@ new_render_header('IHEARTCOMPUTER');
       <div class="panel band" style="padding: 1.1rem 1.1rem 1.1rem 1.25rem; margin-bottom: 2rem;">
         <div>
           <span class="upper red" style="display: block; font-size: 0.75rem; margin-bottom: 0.35rem;">next meeting</span>
-          <strong class="upper" style="display: block; font-size: 1.35rem; line-height: 1.15;">Student Showcase!</strong>
+          <strong class="upper" style="display: block; font-size: 1.35rem; line-height: 1.15;">Math and AI!</strong>
         </div>
         <ul class="upper" style="list-style: none; margin: 0; padding: 0; font-size: 0.85rem;">
-          <li style="margin: 0.15rem 0;">date/time: 11/18 - 2:30pm-6:00pm</li>
-          <li style="margin: 0.15rem 0;">room: GITC 4402</li>
+          <li style="margin: 0.15rem 0;">date/time: 12/2 - 2:30pm</li>
+          <li style="margin: 0.15rem 0;">room: GITC 3600</li>
         </ul>
         <p style="margin: 0; font-size: 0.9rem; color: #333;">
-          Talks from 12 NJIT students on projects, research, real apps, and businesses they are working on!
-          See the full lineup on: <a href="/showcase">iheartcomputer.club/showcase</a>
+          The Riemann Hypothesis, AI, Math, LEAN, the future of discoveries, and their implications.
         </p>
         <p class="upper">
           DO NOT MISS IT...
@@ -63,28 +62,28 @@ new_render_header('IHEARTCOMPUTER');
             </a>
           </li>
           <li class="card" style="border-left-color: #1a4fff;">
-            <a href="/projects/not-a-virus/">
-              <img src="/projects/not-a-virus/thumbnail.png" alt="" loading="lazy" width="320" height="180">
+            <a href="/projects/neural-network/">
+              <img src="/projects/neural-network/thumbnail.jpg" alt="" loading="lazy" width="320" height="180">
               <div style="padding: 0.7rem 0.85rem 0.85rem;">
-                <strong class="upper" style="display: block; font-size: 0.95rem; line-height: 1.2;">NOT How To Write Computer Viruses</strong>
+                <strong class="upper" style="display: block; font-size: 0.95rem; line-height: 1.2;">Neural Networks</strong>
                 <div class="row" style="font-size: 0.72rem; margin-top: 0.25rem;">
-                  <span class="upper blue">security / malware</span>
+                  <span class="upper blue">ai / excel</span>
                   <span class="muted">2026</span>
                 </div>
-                <p style="margin: 0.25rem 0 0; font-size: 0.82rem; color: #333;">safely examining how malware is built and spreads</p>
+                <p style="margin: 0.25rem 0 0; font-size: 0.82rem; color: #333;">machine learning implemented in a spreadsheet</p>
               </div>
             </a>
           </li>
           <li class="card" style="border-left-color: #1a9e4a;">
-            <a href="/projects/baby-lm/">
-              <img src="/projects/baby-lm/images/chad.png" alt="" loading="lazy" width="320" height="180">
+            <a href="/projects/where-does-the-time-go/">
+              <img src="/projects/where-does-the-time-go/logo.png" alt="" loading="lazy" width="320" height="180">
               <div style="padding: 0.7rem 0.85rem 0.85rem;">
-                <strong class="upper" style="display: block; font-size: 0.95rem; line-height: 1.2;">Foundations of Language Models</strong>
+                <strong class="upper" style="display: block; font-size: 0.95rem; line-height: 1.2;">Where Does the Time Go?</strong>
                 <div class="row" style="font-size: 0.72rem; margin-top: 0.25rem;">
-                  <span class="upper green">nlp / c</span>
+                  <span class="upper green">systems / performance</span>
                   <span class="muted">2026</span>
                 </div>
-                <p style="margin: 0.25rem 0 0; font-size: 0.82rem; color: #333;">LLM internals through a simple implementation in C</p>
+                <p style="margin: 0.25rem 0 0; font-size: 0.82rem; color: #333;">why software is slow, with a real app case study</p>
               </div>
             </a>
           </li>
