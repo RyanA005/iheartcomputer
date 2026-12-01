@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI and mathematics: what happened in late November 2026, why proof matters, how Lean works, and what comes next.">
+  <title>AI and Math - IHEARTCOMPUTER</title>
+  <link rel="icon" type="image/x-icon" href="/assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;700&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="bar">
+    <a href="/" style="text-decoration:none;"><strong>I<span class="heart">♥</span>COMPUTER</strong></a>
+    <nav>
+      <a href="/projects/">projects</a>
+      <a href="/about/">about</a>
+      <a href="/discord">discord</a>
+    </nav>
+  </header>
+
+  <header class="hero">
+    <h1>AI and mathematics</h1>
+    <figure>
+      <img src="images/school-of-athens.webp" alt="School of Athens" width="400" height="400" loading="eager">
+    </figure>
+  </header>
+
+  <!-- ============================================================ -->
+
+  <div class="chapter" id="the-news">
+    <h2>This month's news</h2>
+    <section id="breakthroughs">
+      <p>
+        In the last few weeks, OpenAI and Anthropic produced a number of results for math problems considered to be the most difficult we have ever imagined...
+      </p>
+    </section>
+
+    <section id="riemann">
+      <h3>The Riemann hypothesis</h3>
+      <figure>
+        <img src="images/riemann.jpg" alt="Portrait of Bernhard Riemann" loading="lazy" width="480" height="524">
+      </figure>
+      <p>
+        The <a href="https://en.wikipedia.org/wiki/Riemann_zeta_function">zeta function</a> encodes how primes are distributed.
+        Riemann conjectured that every nontrivial zero lies on the line Re(s) = 1/2.
+        If true, primes are “as random as possible” in a precise analytic sense.
+      </p>
+      <ul class="more">
+        <li><a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Riemann hypothesis</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Consequences_of_the_Riemann_hypothesis">Consequences of RH</a></li>
+        <li><a href="https://www.youtube.com/watch?v=sD0NjbwqlYw">3Blue1Brown: visualizing the zeta function</a></li>
+      </ul>
+    </section>
+
+    <section id="navier-stokes">
+      <h3>Navier–Stokes</h3>
+      <figure>
+        <img src="images/navier-stokes-eq.jpg" alt="The Navier-Stokes equations" loading="lazy" width="1000" height="479">
+      </figure>
+      <p>
+        These equations describe viscous fluid flow.
+        The Millennium question asks whether smooth 3D solutions always exist for all time,
+        or whether singularities can form from smooth initial data.
+      </p>
+      <ul class="more">
+        <li><a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness">Existence and smoothness problem</a></li>
+        <li><a href="https://arxiv.org/abs/math/0602415">Fefferman’s Clay description</a></li>
+      </ul>
+    </section>
+
+    <section id="vp-vnp">
+      <h3>VP vs. VNP</h3>
+      <figure>
+        <img src="images/p-np.svg" alt="Diagram of P, NP, NP-complete, and NP-hard" loading="lazy" width="800" height="600">
+      </figure>
+      <p>
+        An algebraic analog of <a href="https://en.wikipedia.org/wiki/P_versus_NP_problem">P vs NP</a>
+        which asks whether arithmetic circuits that are simple to verify also have simple solutions.
+      </p>
+      <ul class="more">
+        <li><a href="https://www.newscientist.com/article/2600542-two-ai-companies-reveal-earth-shattering-solutions-to-major-maths-problem/">New Scientist on the dual claims</a></li>
+        <li><a href="https://complexityzoo.net/Complexity_Zoo:V#vp">Complexity Zoo: VP</a></li>
+      </ul>
+    </section>
+
+  <!-- ============================================================ -->
+
+  <div class="chapter" id="history">
+    <h2>A brief history of math</h2>
+    <section id="calculation">
+      <figure>
+        <img src="images/ybc-7289.jpg" alt="Babylonian tablet YBC 7289 showing a square root of two approximation" loading="lazy" width="1000" height="670">
+      </figure>
+      <p>
+        The earliest mathematics is a technology for calculation.
+        <a href="https://en.wikipedia.org/wiki/Babylonian_mathematics">Babylonian</a> tablets and
+        <a href="https://en.wikipedia.org/wiki/Egyptian_mathematics">Egyptian</a> papyri show complex computations.
+      </p>
+    </section>
+
+    <section id="euclid">
+      <h3>Euclid and deductive reasoning</h3>
+      <figure>
+        <img src="images/elements.jpg" alt="Early copy of Elements" loading="lazy" width="1000" height="670">
+      </figure>
+      <p>
+        The <a href="https://en.wikipedia.org/wiki/Euclid%27s_Elements"><em>Elements</em></a> is a treatise written by Euclid
+        which collects definitions, postulates, and theorems.
+        By defining all of these mathematical objects, early proofs could begin to be constructed.
+      </p>
+    </section>
+
+    <section id="frege">
+      <h3>Frege and formal logic</h3>
+      <figure class="">
+        <img src="images/frege.png" alt="Portrait of Gottlob Frege" loading="lazy" width="458" height="619">
+      </figure>
+      <p>
+        <a href="https://en.wikipedia.org/wiki/Gottlob_Frege">Frege</a> builds a formal system for expressing mathematical arguments.
+        His notation allowed mathematicians to standardize their proofs as a precise set of symbols including universal quantifiers.
+      </p>
+    </section>
+
+    <section id="limits">
+      <h3>Hilbert, Gödel and Turing</h3>
+      <div class="portraits">
+        <figure>
+          <img src="images/hilbert.jpg" alt="David Hilbert" loading="lazy" width="437" height="592">
+          <figcaption><a href="https://en.wikipedia.org/wiki/David_Hilbert">Hilbert</a></figcaption>
+        </figure>
+        <figure>
+          <img src="images/godel.jpg" alt="Kurt Gödel" loading="lazy" width="480" height="635">
+          <figcaption><a href="https://en.wikipedia.org/wiki/Kurt_G%C3%B6del">Gödel</a></figcaption>
+        </figure>
+        <figure>
+          <img src="images/turing.jpg" alt="Alan Turing" loading="lazy" width="480" height="653">
+          <figcaption><a href="https://en.wikipedia.org/wiki/Alan_Turing">Turing</a></figcaption>
+        </figure>
+      </div>
+      <p>
+      </p>
+      <p>
+        These dudes all made attempts to connect math and computation,
+        establishing limits of proof and computation. 
+        They can be credited as laying the foundations of theoretical computer science.
+      </p>
+    </section>
+
+    <section id="computer-proofs">
+      <h3>Computer-assisted proofs</h3>
+      <div class="fig-row">
+        <figure>
+          <img src="images/logic-theorist.webp" alt="Logic Theorist" loading="lazy" width="400" height="400">
+          <figcaption><a href="https://en.wikipedia.org/wiki/Logic_Theorist">Logic Theorist</a></figcaption>
+        </figure>
+        <figure>
+          <img src="images/four-color-map.png" alt="Map colored with four colors" loading="lazy" width="400" height="400">
+          <figcaption><a href="https://en.wikipedia.org/wiki/Four_color_theorem">Four-color theorem</a></figcaption>
+        </figure>
+        <figure>
+          <img src="images/curry-howard.png" alt="Curry–Howard correspondence diagram" loading="lazy" width="400" height="400">
+          <figcaption><a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">Curry–Howard</a></figcaption>
+        </figure>
+      </div>
+      <p>
+        Curry–Howard formalized the close relationship between proofs and computer programs.
+        The other two are early systems that search for proofs algorithmically.
+      </p>
+    </section>
+
+    <section id="proof-assistants">
+      <h3>Modern proof assistants</h3>
+        <figure>
+          <img src="images/proof-assistant.jpeg" alt="Modern proof assistant interface" loading="lazy" width="400" height="400">
+        </figure>
+      <p>
+        Proof assistants verify a proof itself using a kernel.
+        As long as our proof can be expressed and the kernel is correct, we can determine algorithmically if a proof is correct or not.
+        You have heard about <a href="https://leanprover-community.github.io/mathematics_in_lean/">Lean</a>, but many exist.
+      </p>
+    </section>
+  </div>
+
+  <!-- ============================================================ -->
+
+  <div class="chapter" id="why-prove">
+    <h2>Why do we prove things?</h2>
+    <section id="observation">
+      <p>
+        We can find a trillion examples of anything, but we have no idea if the trillion-and-first example exists until we find it.
+        See <a href="https://en.wikipedia.org/wiki/Lucky_numbers_of_Euler">Lucky numbers of Euler</a>.
+        In the real world, we need to know that the math we rely on holds for ALL inputs.
+      </p>
+    </section>
+
+    <section id="pure-math">
+      <h3>Toy proof: the sum of two odds is even</h3>
+        <figure>
+          <img src="images/even-odd.png" loading="lazy" width="400" height="400">
+        </figure>
+    </section>
+
+    <section id="physical">
+      <h3>Toy proof: will a building collapse?</h3>
+        <figure>
+          <img src="images/house.jpeg" loading="lazy" width="400" height="400">
+        </figure>
+    </section>
+
+    <section id="computer-systems">
+      <h3>Toy proof: can a function dereference NULL?</h3>
+        <figure>
+          <img src="images/null-dereference.webp" loading="lazy" width="400" height="400">
+        </figure>
+    </section>
+
+    <h2>Checking a proof with Lean:</h2>
+    <section id="lean-proof">
+      <a href="https://live.lean-lang.org/">Online Lean compiler</a>
+    </section>
+
+    <h2>Formal verification in the real world:</h2>
+    <section id="verifications">
+      <ul class="more">
+        <li><a href="https://compcert.org/">CompCert</a></li>
+        <li><a href="https://sel4.systems/">seL4</a></li>
+        <li><a href="https://project-everest.github.io/">Project Everest</a></li>
+        <li><a href="https://hacl-star.github.io/">HACL*</a></li>
+        <li><a href="https://aws.amazon.com/security/provable-security/">AWS Provable Security</a></li>
+        <li><a href="https://www.cl.cam.ac.uk/~jrh13/hol-light/">HOL Light</a></li>
+        <li><a href="https://www.keymaerax.org/">KeYmaera X</a></li>
+        <li><a href="https://dafny.org/">Dafny</a></li>
+        <li><a href="https://www.tlapl.us/">TLA+</a></li>
+        <li><a href="https://lean-lang.org/">Lean</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ============================================================ -->
+
+  <div class="chapter" id="regime">
+    <h2>The current regime</h2>
+    <figure>
+      <img src="images/regime.png" alt="LLM solver" loading="lazy" width="400" height="400">
+    </figure>
+
+    <section id="find-vs-check">
+      <p>
+        Searching for a proof is open-ended; we have no algorithm for it. Verification, however, can be done quickly and deterministically.
+        Language models are a knockout tool for generating candidate proofs!
+      </p>
+      <p>
+        Top labs are now running fleets of specially trained agents that excel at writing proofs, interpreting results from the verifier, and communicating results with other agents.
+        Fleets of agents can effectively run directed brute force searches for valid proofs.
+      </p>
+    </section>
+
+  <!-- ============================================================ -->
+
+  <div class="chapter" id="whats-next">
+    <h2>What's next?</h2>
+    <figure>
+      <img src="images/graph.png" alt="Solution graph" loading="lazy" width="400" height="400">
+    </figure>
+
+    <section id="next">
+      <h3>Predictions:</h3>
+      <ul>
+        <li>We will continue cracking the hardest math problems ever devised.</li>
+        <li>AI will keep getting smarter and labs will engineer it to solve more math.</li>
+        <li>Discovery will outpace human understanding.</li>
+        <li>All Millennium problems including P vs NP will be solved.</li>
+        <li>New math will break encryption, speed up AI progress, improve the world, fix software, and open up whole new questions.</li>
+      </ul>
+
+      <h3>Questions:</h3>
+      <ul>
+        <li>Is a 17 million line proof useful if humans can't understand it?</li>
+        <li>Should people still study math, physics, or classical computer science if AI can solve it all?</li>
+        <li>Have we reached the point where AI is smarter than our smartest experts? What does that mean for us?</li>
+        <li>Who gets credit for AI math discoveries?</li>
+      </ul>
+    </section>
+
+    <section id="see-also">
+      <h4>See also</h4>
+      <ul class="more">
+        <li><a href="https://youtu.be/MheqZxaj1P8?si=4xBoHEglwqGtaq0B">How Does Lean Actually Work?</a></li>
+        <li><a href="https://youtu.be/RPGa7u-Syo0?si=UnV7Ly8ztc8ZnWDm">P vs NP: First blood</a></li>
+        <li><a href="https://vitalik.eth.limo/general/2026/11/28/contra_scott_on_sura.html">Vitalik: Contra Scott on SURA</a></li>
+        <li><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean FRO / Mathlib on the RH verification</a></li>
+        <li><a href="https://vibemathlab.com/guide/ai-math-claims-tracker">AI math claims tracker</a></li>
+        <li><a href="https://www.youtube.com/watch?v=sD0NjbwqlYw">But what is the Riemann hypothesis? Visualizing the zeta function</a></li>
+        <li><a href="https://www.youtube.com/watch?v=ly4S0oi3Yz8">But what is a partial differential equation?</a></li>
+        <li><a href="https://njitaisafety.org/">NJIT AI Safety</a></li>
+      </ul>
+
+      <h4>Complexity, proofs, and computers</h4>
+      <ul class="more">
+        <li><a href="https://www.youtube.com/watch?v=V9j4J6ql1kY">But what if P = NP?</a></li>
+        <li><a href="https://www.youtube.com/watch?v=d6c6uIyieoo">Numberphile: Riemann Hypothesis</a></li>
+        <li><a href="https://www.youtube.com/watch?v=NgbK43jB4rQ">Numberphile: Four Color Map Theorem</a></li>
+        <li><a href="https://www.youtube.com/watch?v=O4ndIDcDSGc">Numberphile: Gödel’s Incompleteness Theorem</a></li>
+        <li><a href="https://www.youtube.com/watch?v=HeQX2HjkcNo">Math’s Fundamental Flaw</a></li>
+        <li><a href="https://www.claymath.org/millennium-problems/">Clay Millennium Prize Problems</a></li>
+        <li><a href="https://complexityzoo.net/Complexity_Zoo:V#vp">Complexity Zoo: VP / VNP</a></li>
+      </ul>
+
+      <h4>Lean</h4>
+      <ul class="more">
+        <li><a href="https://live.lean-lang.org/">Lean 4 web editor</a></li>
+        <li><a href="https://adam.math.hhu.de/#/g/leanprover-community/nng4">Natural Number Game 4</a></li>
+        <li><a href="https://lean-lang.org/theorem_proving_in_lean4/">Theorem Proving in Lean 4</a></li>
+        <li><a href="https://leanprover-community.github.io/mathematics_in_lean/">Mathematics in Lean</a></li>
+        <li><a href="https://leanprover.zulipchat.com/">Lean Zulip chat</a></li>
+        <li><a href="https://leandojo.org/">LeanDojo</a></li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+</html>

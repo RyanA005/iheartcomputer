@@ -1,0 +1,39 @@
+Image credits for /projects/ai-math/
+All files below are from Wikimedia Commons unless noted. Used for an educational club talk.
+
+vp-vnp-circuits.gif — https://ars.els-cdn.com/content/image/1-s2.0-S0020019021001587-gr001.gif (Elsevier ARS; paper S0020019021001587)
+
+riemann.jpg — Georg Friedrich Bernhard Riemann.jpeg — public domain
+riemann-zeta-domain.png — Riemann-Zeta-Func.png — CC BY-SA (see Commons)
+riemann-zeta-surface.png — Riemann zeta surface.png — CC BY-SA
+riemann-zeros.png — RiemannZeta Zeros.svg (rasterized) — CC BY-SA
+zeta-polar.png — Zeta polar.svg (rasterized) — CC BY-SA / GFDL
+critical-line.png — Criticalline.png — Commons
+zeta-zeros-strip.jpg — Zeta 0-3 x 0.1-200.jpg — Commons
+prime-number-theorem.png — PrimeNumberTheorem.png — Commons
+four-color.png — Four Colour Map Example.svg (rasterized) — Commons
+neural-net.png — Artificial neural network.svg (rasterized) — Commons
+
+navier-stokes-eq.jpg — Navier-Stokes equations.jpg — Commons
+navier.jpg — Claude-Louis Navier.jpg — public domain
+stokes.jpg — George Gabriel Stokes.jpg — public domain
+vortex-street.jpg — Vortex-street-1.jpg — Commons
+turbulent-jet.jpg — False color image of the far field of a submerged turbulent jet.jpg — Commons
+
+plimpton-322.jpg — Plimpton 322.jpg — Commons
+ybc-7289.jpg — YBC-7289-OBV-labeled.jpg — Commons
+rhind.jpg — Rhind Mathematical Papyrus.jpg — Commons
+euclid.jpg — Euclid statue, Oxford… — CC BY-SA (see Commons)
+euclid-portrait.jpg — Euklid-von-Alexandria 1.jpg — Commons
+leibniz.jpg — Gottfried Wilhelm von Leibniz.jpg — public domain
+frege.jpg — Young frege.jpg — public domain
+hilbert.jpg — Hilbert.jpg — public domain
+godel.jpg — Young Kurt Gödel as a student in 1925.jpg — Commons
+turing.jpg — Alan Turing Aged 16.jpg — public domain
+
+four-color.svg — Four Colour Map Example.svg — Commons
+four-color-map.png — Four color theorem map of Germany 3.png — Commons
+p-np.svg — P np np-complete np-hard.svg — Commons
+neural-net.svg — Artificial neural network.svg — Commons
+clay-logo.svg — Clay Mathematics Institute CMI Logo.svg — Commons
+coq-logo.png — Coq logo.png — Commons
