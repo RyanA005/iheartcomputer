@@ -4,5 +4,6 @@
   "topics": ["Networking", "Protocols", "Systems"],
   "author": "ryan-alport",
   "date": "2026-03-01",
-  "thumbnail": "logo.png"
+  "thumbnail": "logo.png",
+  "listed": false
 }
