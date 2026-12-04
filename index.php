@@ -2,7 +2,21 @@
 
 require __DIR__ . '/assets/_layout.php';
 
-new_render_header('IHEARTCOMPUTER');
+new_render_header('IHEARTCOMPUTER', 'IHEARTCOMPUTER - computer club at NJIT', <<<'HTML'
+<meta property="og:type" content="website">
+  <meta property="og:url" content="https://iheartcomputer.club/">
+  <meta property="og:title" content="IHEARTCOMPUTER">
+  <meta property="og:description" content="IHEARTCOMPUTER - computer club at NJIT">
+  <meta property="og:image" content="https://iheartcomputer.club/assets/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1332">
+  <meta property="og:image:height" content="1181">
+  <meta property="og:image:alt" content="I heart computer logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IHEARTCOMPUTER">
+  <meta name="twitter:description" content="IHEARTCOMPUTER - computer club at NJIT">
+  <meta name="twitter:image" content="https://iheartcomputer.club/assets/preview.png">
+HTML);
 ?>
 
       <section class="split" style="margin-bottom: 1.75rem;">
@@ -27,14 +41,14 @@ new_render_header('IHEARTCOMPUTER');
       <div class="panel band" style="padding: 1.1rem 1.1rem 1.1rem 1.25rem; margin-bottom: 2rem;">
         <div>
           <span class="upper red" style="display: block; font-size: 0.75rem; margin-bottom: 0.35rem;">next meeting</span>
-          <strong class="upper" style="display: block; font-size: 1.35rem; line-height: 1.15;">Math and AI!</strong>
+          <strong class="upper" style="display: block; font-size: 1.35rem; line-height: 1.15;">The FULL LLM Training Pipeline</strong>
         </div>
         <ul class="upper" style="list-style: none; margin: 0; padding: 0; font-size: 0.85rem;">
-          <li style="margin: 0.15rem 0;">date/time: 12/2 - 2:30pm</li>
+          <li style="margin: 0.15rem 0;">date/time: 12/9 - 2:30pm</li>
           <li style="margin: 0.15rem 0;">room: GITC 3600</li>
         </ul>
         <p style="margin: 0; font-size: 0.9rem; color: #333;">
-          The Riemann Hypothesis, AI, Math, LEAN, the future of discoveries, and their implications.
+          How LLMs work, how we train them, the math, computer science, and philosophy...
         </p>
         <p class="upper">
           DO NOT MISS IT...
