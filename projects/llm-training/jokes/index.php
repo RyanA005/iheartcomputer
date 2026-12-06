@@ -8,7 +8,7 @@ if ($bootError !== null) {
 }
 
 if (isset($_GET['leave'])) {
-    unset($_SESSION['rater_id'], $_SESSION['rater_name'], $_SESSION['adult']);
+    unset($_SESSION['rater_id'], $_SESSION['rater_name'], $_SESSION['adult'], $_SESSION['flag_arm']);
     jokes_redirect(jokes_base() . '/');
 }
 
@@ -25,6 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 (string) ($_POST['adult'] ?? '') === '1'
             );
             if ($error === '') {
+                unset($_SESSION['flag_arm']);
                 jokes_redirect(jokes_base() . '/');
             }
         } elseif ($action === 'rate') {
@@ -32,22 +33,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($rater === null) {
                 $error = 'sign in first.';
             } else {
-                $score = null;
-                if (isset($_POST['score']) && $_POST['score'] !== '') {
-                    $score = (int) $_POST['score'];
-                }
-                $error = jokes_submit(
-                    $rater['id'],
-                    $rater['name'],
-                    (string) ($_POST['pair'] ?? ''),
-                    (string) ($_POST['choice'] ?? ''),
-                    $score
-                );
-                if ($error === '') {
+                $choice = (string) ($_POST['choice'] ?? '');
+                $token = (string) ($_POST['pair'] ?? '');
+                if ($choice === 'flag_cancel') {
+                    unset($_SESSION['flag_arm']);
                     jokes_redirect(jokes_base() . '/');
                 }
-                $_SESSION['flash'] = $error;
-                jokes_redirect(jokes_base() . '/');
+                if ($choice === 'flag_arm') {
+                    $opened = jokes_token_open($token);
+                    if ($opened === null || $opened['r'] !== $rater['id']) {
+                        $error = 'that pair expired. reload if this sticks.';
+                    } else {
+                        $_SESSION['flag_arm'] = $token;
+                        jokes_redirect(jokes_base() . '/');
+                    }
+                } else {
+                    unset($_SESSION['flag_arm']);
+                    $error = jokes_submit($rater['id'], $rater['name'], $token, $choice);
+                    $_SESSION['flash'] = $error;
+                    jokes_redirect(jokes_base() . '/');
+                }
             }
         } else {
             $error = 'unknown action.';
@@ -65,11 +70,24 @@ $pool = $rater !== null ? jokes_read_pool() : null;
 $ratings = $rater !== null ? jokes_load_ratings() : [];
 $pair = null;
 $done = 0;
-$left = 0;
+$confirm = false;
 if ($rater !== null && $pool !== null && $pool['ok']) {
     $done = jokes_rater_done($ratings, $rater['id']);
-    $left = jokes_unseen_count($pool['jokes'], $ratings, $rater['id']);
-    if ($left > 0) {
+    $armed = $_SESSION['flag_arm'] ?? '';
+    if (is_string($armed) && $armed !== '') {
+        $opened = jokes_token_open($armed);
+        if ($opened !== null && $opened['r'] === $rater['id']) {
+            $pinned = jokes_show_pair($pool['jokes'], $opened['a'], $opened['b'], $opened['p']);
+            if ($pinned !== null) {
+                $pair = $pinned;
+                $confirm = true;
+            }
+        }
+        if (!$confirm) {
+            unset($_SESSION['flag_arm']);
+        }
+    }
+    if ($pair === null && jokes_unseen_count($pool['jokes'], $ratings, $rater['id']) > 0) {
         $pair = jokes_choose_pair($pool['jokes'], $ratings, $rater['id']);
     }
 }
@@ -84,94 +102,67 @@ new_render_header(
 ?>
 
       <div class="jokes">
-        <div class="joke-top">
-          <h1 class="h1" style="margin: 0;">Joke ratings</h1>
-          <?php if ($rater !== null): ?>
-            <p class="muted">
-              <?= jokes_h($rater['name']) ?>
-              · <?= (int) $done ?> rated
-              · <?= (int) $left ?> left
-              · <a href="<?= jokes_h(jokes_base() . '/?leave=1') ?>">leave</a>
-            </p>
-          <?php endif; ?>
-        </div>
-
         <?php if ($error !== ''): ?>
-          <p class="red" style="margin: 0 0 0.9rem;"><?= jokes_h($error) ?></p>
+          <p class="red"><?= jokes_h($error) ?></p>
         <?php endif; ?>
 
         <?php if ($rater === null): ?>
-          <div class="joke-warn">
-            <p class="upper red" style="margin: 0; font-size: 0.75rem;">18+ only</p>
-            <p>The pool can be crude, dark, or sexual. This is preference data for a comedy model. Nothing is generated here.</p>
-            <p>Flag a joke that is hateful, uses a slur, or involves minors. Flagged jokes are left out of the training export.</p>
-          </div>
-          <form class="panel gate" method="post" action="<?= jokes_h(jokes_base() . '/') ?>">
+          <form class="gate" method="post" action="<?= jokes_h(jokes_base() . '/') ?>">
             <input type="hidden" name="csrf" value="<?= jokes_h(jokes_csrf_token()) ?>">
             <input type="hidden" name="action" value="enter">
+            <label class="field" for="name">name</label>
+            <input id="name" name="name" type="text" autocomplete="nickname" required maxlength="32" value="<?= jokes_h((string) ($_POST['name'] ?? '')) ?>" autofocus>
+            <label class="field" for="code">invite code</label>
+            <input id="code" name="code" type="password" autocomplete="off" required maxlength="200">
             <label class="check">
               <input type="checkbox" name="adult" value="1" required>
               <span>I am 18 or older</span>
             </label>
-            <label class="field upper" for="code">invite code</label>
-            <input id="code" name="code" type="password" autocomplete="off" required maxlength="200" autofocus>
-            <label class="field upper" for="name">name</label>
-            <input id="name" name="name" type="text" autocomplete="nickname" required maxlength="32" value="<?= jokes_h((string) ($_POST['name'] ?? '')) ?>" style="margin-bottom: 1rem;">
             <button class="btn" type="submit">enter</button>
           </form>
+          <p class="fine">18+ only. The pool can be crude.</p>
         <?php elseif ($pool !== null && !$pool['ok']): ?>
           <p class="muted">the pool file is not valid.</p>
         <?php elseif ($pair === null): ?>
-          <p class="muted" style="margin: 0;">
-            <?= $done === 0 && ($pool['jokes'] ?? []) === [] ? 'no jokes loaded yet.' : "you're caught up." ?>
-          </p>
+          <p class="muted"><?= $done === 0 && ($pool['jokes'] ?? []) === [] ? 'no jokes loaded yet.' : "you're caught up." ?></p>
+          <p class="count"><?= (int) $done ?> rated · <a href="<?= jokes_h(jokes_base() . '/?leave=1') ?>">leave</a></p>
         <?php else: ?>
-          <p class="muted" style="margin: -0.35rem 0 0.8rem; font-size: 0.8rem;">18+. flag hate, slurs, or anything with minors.</p>
-          <div class="panel prompt-box">
-            <?php if ((string) $pair['a']['topic'] !== ''): ?>
-              <span class="tag"><?= jokes_h((string) $pair['a']['topic']) ?></span>
-            <?php endif; ?>
-            <p><?= jokes_h((string) $pair['a']['prompt']) ?></p>
-          </div>
-          <form id="rate-form" method="post" action="<?= jokes_h(jokes_base() . '/') ?>">
+          <?php
+            $topic = trim((string) $pair['a']['topic']);
+            $topicLine = $topic !== '' ? 'topic: ' . $topic : (string) $pair['a']['prompt'];
+          ?>
+          <p class="topic"><?= jokes_h($topicLine) ?></p>
+          <form id="rate-form" method="post" action="<?= jokes_h(jokes_base() . '/') ?>"<?= $confirm ? '' : ' data-keys="1"' ?>>
             <input type="hidden" name="csrf" value="<?= jokes_h(jokes_csrf_token()) ?>">
             <input type="hidden" name="action" value="rate">
             <input type="hidden" name="pair" value="<?= jokes_h(jokes_token_sign((string) $pair['a']['id'], (string) $pair['b']['id'], (string) $pair['a']['prompt_id'], $rater['id'])) ?>">
-            <div class="joke-pair">
-              <article class="joke-card joke-card-a">
-                <p class="joke-kicker upper red">A</p>
-                <p class="joke-text"><?= jokes_h((string) $pair['a']['text']) ?></p>
-              </article>
-              <article class="joke-card joke-card-b">
-                <p class="joke-kicker upper blue">B</p>
-                <p class="joke-text"><?= jokes_h((string) $pair['b']['text']) ?></p>
-              </article>
+            <div class="pair">
+              <?php if ($confirm): ?>
+                <p class="joke"><?= jokes_h((string) $pair['a']['text']) ?></p>
+                <div class="rule" aria-hidden="true"></div>
+                <p class="joke"><?= jokes_h((string) $pair['b']['text']) ?></p>
+              <?php else: ?>
+                <button class="joke" type="submit" name="choice" value="a"><?= jokes_h((string) $pair['a']['text']) ?></button>
+                <div class="rule" aria-hidden="true"></div>
+                <button class="joke" type="submit" name="choice" value="b"><?= jokes_h((string) $pair['b']['text']) ?></button>
+              <?php endif; ?>
             </div>
-            <div class="joke-dock">
-              <div class="score" role="group" aria-label="how funny, optional">
-                <span class="score-label upper muted">how funny?</span>
-                <?php for ($n = 1; $n <= 5; $n++): ?>
-                  <label class="score-opt">
-                    <input type="radio" name="score" value="<?= $n ?>">
-                    <span><?= $n ?></span>
-                  </label>
-                <?php endfor; ?>
-                <span class="muted" style="font-size: 0.75rem;">optional</span>
-              </div>
-              <div class="joke-actions">
-                <button class="pick pick-a" type="submit" name="choice" value="a">A <kbd>a</kbd></button>
-                <button class="pick pick-b" type="submit" name="choice" value="b">B <kbd>b</kbd></button>
-                <button class="pick" type="submit" name="choice" value="both_bad">both bad <kbd>x</kbd></button>
-                <button class="pick" type="submit" name="choice" value="skip">skip <kbd>s</kbd></button>
-              </div>
-              <div class="flag-row">
-                <button class="flag-btn" type="submit" name="choice" value="flag_a">flag A</button>
-                <button class="flag-btn" type="submit" name="choice" value="flag_b">flag B</button>
-                <span class="muted" style="font-size: 0.75rem; align-self: center;">hate, slur, or minors</span>
-              </div>
-              <p class="keyhint muted">a / left picks A · b / right picks B · x both bad · s skip · 1–5 sets a score · [ ] flags</p>
-            </div>
+            <p class="links">
+              <?php if ($confirm): ?>
+                <button type="submit" name="choice" value="flag">confirm</button>
+                <span class="sep">·</span>
+                <button type="submit" name="choice" value="flag_cancel">cancel</button>
+              <?php else: ?>
+                <button type="submit" name="choice" value="both_bad">both bad</button>
+                <span class="sep">·</span>
+                <button type="submit" name="choice" value="skip">skip</button>
+                <span class="sep">·</span>
+                <button type="submit" name="choice" value="flag_arm">flag</button>
+              <?php endif; ?>
+            </p>
           </form>
+          <p class="count"><?= (int) $done ?> rated · <a href="<?= jokes_h(jokes_base() . '/?leave=1') ?>">leave</a></p>
+          <?php if (!$confirm): ?>
           <script>
             (function () {
               var form = document.getElementById('rate-form');
@@ -187,32 +178,18 @@ new_render_header(
                 form.appendChild(input);
                 form.submit();
               }
-              form.addEventListener('submit', function () {
-                window.setTimeout(function () {
-                  form.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
-                }, 0);
-              });
               document.addEventListener('keydown', function (e) {
+                if (!form.hasAttribute('data-keys')) return;
                 if (sent || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
                 var tag = e.target && e.target.tagName;
-                if (tag === 'INPUT' && e.target.type !== 'radio') return;
-                if (tag === 'TEXTAREA') return;
-                var k = e.key.toLowerCase();
-                if (k === 'a' || k === 'arrowleft') { e.preventDefault(); send('a'); }
-                else if (k === 'b' || k === 'arrowright') { e.preventDefault(); send('b'); }
-                else if (k === 'x') { e.preventDefault(); send('both_bad'); }
-                else if (k === 's') { e.preventDefault(); send('skip'); }
-                else if (k === '[') { e.preventDefault(); send('flag_a'); }
-                else if (k === ']') { e.preventDefault(); send('flag_b'); }
-                else if (k >= '1' && k <= '5') {
-                  e.preventDefault();
-                  var el = form.querySelector('input[name="score"][value="' + k + '"]');
-                  if (el) el.checked = true;
-                }
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+                if (e.key === '1') { e.preventDefault(); send('a'); }
+                else if (e.key === '2') { e.preventDefault(); send('b'); }
               });
             })();
           </script>
+          <?php endif; ?>
         <?php endif; ?>
       </div>
 
-<?php new_render_footer(); ?>
+<?php jokes_end(); ?>

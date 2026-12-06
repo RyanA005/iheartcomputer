@@ -1,286 +1,184 @@
-.jokes { max-width: 56rem; }
-
-.jokes button,
-.jokes input,
-.jokes textarea {
-  font-family: inherit;
+.jokes .red,
+.jokes .green {
+  margin: 0 0 0.8rem;
 }
 
-.joke-warn {
-  border: 1px solid #1a1a1a;
-  border-left: 4px solid #e10600;
-  background: #fafafa;
-  padding: 0.9rem 1rem 1rem;
-  margin: 0 0 1.1rem;
-}
-
-.joke-warn p { margin: 0.45rem 0 0; }
-
-.gate {
-  max-width: 26rem;
-  padding: 1.1rem 1.15rem 1.2rem;
-}
-
-.gate label.field {
+.jokes label.field {
   display: block;
+  margin: 0.9rem 0 0.2rem;
+  color: #777;
   font-size: 0.75rem;
-  margin: 0.85rem 0 0.4rem;
 }
 
-.gate input[type="text"],
-.gate input[type="password"],
-.jokes input[type="file"] {
+.jokes input[type="text"],
+.jokes input[type="password"] {
   display: block;
-  width: 100%;
-  padding: 0.6rem 0.65rem;
-  border: 1px solid #ccc;
-  background: #fff;
+  width: min(22rem, 100%);
+  margin: 0;
+  padding: 0.4rem 0;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  border-radius: 0;
+  background: transparent;
   color: #111;
   font: inherit;
   font-size: 16px;
 }
 
+.jokes input[type="text"]:focus,
+.jokes input[type="password"]:focus {
+  outline: none;
+  border-bottom-color: #111;
+}
+
 .jokes .check {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin: 0.15rem 0 1rem;
+  gap: 0.45rem;
+  margin: 1rem 0;
   font-size: 0.95rem;
-  cursor: pointer;
 }
 
-.jokes input[type="checkbox"] {
-  width: 1.15rem;
-  height: 1.15rem;
-  accent-color: #e10600;
+.jokes .check input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
 }
 
-.gate button.btn,
-.jokes button.btn {
+.jokes .btn {
   border: none;
+  border-radius: 0;
   cursor: pointer;
   font: inherit;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 
-.joke-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.4rem 1rem;
-  margin-bottom: 0.85rem;
-}
-
-.joke-top p { margin: 0; }
-
-.prompt-box {
-  padding: 0.85rem 1rem;
-  margin-bottom: 0.9rem;
-}
-
-.prompt-box p { margin: 0.35rem 0 0; }
-
-.joke-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
-}
-
-.joke-card {
-  border: 1px solid #1a1a1a;
-  background: #fafafa;
-  padding: 0.85rem 0.95rem 1rem;
-  min-height: 9rem;
-  min-width: 0;
-}
-
-.joke-card-a { border-left: 4px solid #e10600; }
-.joke-card-b { border-left: 4px solid #1a4fff; }
-
-.joke-kicker {
-  margin: 0 0 0.45rem;
-  font-size: 0.78rem;
-}
-
-.joke-text {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.45;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.joke-dock {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  background: #f2f2f0;
-  padding: 0.65rem 0 calc(0.35rem + env(safe-area-inset-bottom));
-  border-top: 1px solid #ccc;
-}
-
-.score {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.55rem;
-}
-
-.score-label {
-  margin-right: 0.25rem;
-  font-size: 0.75rem;
-}
-
-.score-opt { position: relative; }
-
-.score-opt input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-  cursor: pointer;
-}
-
-.score-opt span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.4rem;
-  min-height: 2.4rem;
-  border: 1px solid #111;
-  background: #fafafa;
-  font-weight: 700;
-}
-
-.score-opt input:checked + span {
-  background: #111;
+.jokes .btn:hover {
+  background: #c10500;
   color: #fff;
+  text-decoration: none;
 }
 
-.score-opt input:focus-visible + span {
-  outline: 2px solid #1a4fff;
-  outline-offset: 2px;
-}
-
-.joke-actions {
-  display: grid;
-  grid-template-columns: 1.2fr 1.2fr 1fr 0.8fr;
-  gap: 0.45rem;
-}
-
-.pick {
-  min-height: 3rem;
-  border: 1px solid #111;
-  background: #fafafa;
-  color: #111;
-  font: inherit;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.pick:hover { background: #fff; }
-
-.pick-a { background: #e10600; color: #fff; border-color: #e10600; }
-.pick-a:hover { background: #c10500; }
-.pick-b { background: #1a4fff; color: #fff; border-color: #1a4fff; }
-.pick-b:hover { background: #123ed4; }
-
-.flag-btn kbd,
-.pick kbd {
-  display: inline-block;
-  margin-left: 0.35rem;
-  padding: 0 0.25rem;
-  border: 1px solid currentColor;
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 700;
-  opacity: 0.8;
-}
-
-.flag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  margin-top: 0.45rem;
-}
-
-.flag-btn {
-  background: transparent;
-  border: none;
-  color: #e10600;
-  font: inherit;
+.jokes .fine,
+.jokes .count {
+  margin: 0.9rem 0 0;
+  color: #777;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  padding: 0.35rem 0;
 }
 
-.flag-btn:hover { text-decoration: underline; }
-
-.keyhint { margin: 0.35rem 0 0; font-size: 0.75rem; }
-
-.dl-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0;
-}
-
-.dl {
-  border: 1px solid #111;
-  background: #fafafa;
-  color: #111;
-  padding: 0.55rem 0.75rem;
-  font: inherit;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-
-.dl:hover { background: #fff; color: #1a4fff; }
-
-.board {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-
-.board th,
-.board td {
-  text-align: left;
-  vertical-align: top;
-  padding: 0.55rem 0.45rem;
-  border-bottom: 1px solid #ddd;
-}
-
-.board th {
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.jokes .count a {
   color: #777;
 }
 
-.board td.num,
-.board th.num { text-align: right; white-space: nowrap; }
+.jokes .count a:hover {
+  color: #1a4fff;
+}
 
-.up-form { margin-top: 0.35rem; }
-.up-form .check { margin: 0.75rem 0; }
+.jokes .topic {
+  margin: 0 0 1.25rem;
+  color: #777;
+  font-size: 0.8rem;
+}
+
+.jokes .pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  column-gap: 1.75rem;
+  align-items: stretch;
+}
+
+.jokes .rule {
+  background: #ccc;
+}
+
+.jokes .joke {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #111;
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.jokes p.joke {
+  cursor: text;
+}
+
+.jokes button.joke,
+.jokes .links button {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.jokes button.joke:hover,
+.jokes button.joke:focus-visible {
+  color: #1a4fff;
+}
+
+.jokes .links {
+  margin: 1.25rem 0 0;
+  font-size: 0.8rem;
+}
+
+.jokes .links button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #1a4fff;
+  font: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.jokes .links button:hover {
+  text-decoration: underline;
+}
+
+.jokes .sep {
+  margin: 0 0.35rem;
+  color: #777;
+}
+
+.jokes input[type="file"] {
+  display: block;
+  margin: 0.75rem 0 0.2rem;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.jokes .plain {
+  list-style: none;
+  margin: 0.15rem 0 1.4rem;
+  padding: 0;
+}
+
+.jokes .plain li {
+  margin: 0.4rem 0;
+  font-size: 0.95rem;
+}
+
+.jokes .plain .pct {
+  display: inline-block;
+  min-width: 3rem;
+  color: #777;
+  font-size: 0.75rem;
+}
 
 @media (max-width: 760px) {
-  .joke-pair { grid-template-columns: 1fr; }
-  .joke-actions { grid-template-columns: 1fr 1fr; }
-  .keyhint { display: none; }
-  .flag-btn kbd,
-  .pick kbd { display: none; }
-  .joke-card { min-height: 0; }
+  .jokes .pair {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.1rem;
+  }
+
+  .jokes .rule {
+    height: 1px;
+  }
 }

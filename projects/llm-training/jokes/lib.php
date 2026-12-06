@@ -229,13 +229,18 @@ function jokes_boot(): ?string
     return null;
 }
 
+function jokes_end(): void
+{
+    echo "    </main>\n  </div>\n</body>\n</html>\n";
+}
+
 function jokes_fail_page(string $message): void
 {
     require_once jokes_repo_root() . '/assets/_layout.php';
     http_response_code(500);
     new_render_header('Joke ratings - IHEARTCOMPUTER', 'Joke ratings', '<meta name="robots" content="noindex, nofollow">');
-    echo '<p class="panel" style="padding:1rem 1.15rem; max-width:36rem;">' . jokes_h($message) . '</p>';
-    new_render_footer();
+    echo '<p class="muted">' . jokes_h($message) . '</p>';
+    jokes_end();
     exit;
 }
 
@@ -973,6 +978,28 @@ function jokes_token_open(string $token): ?array
     ];
 }
 
+/**
+ * @param list<array<string, mixed>> $jokes
+ * @return array{a: array<string, mixed>, b: array<string, mixed>}|null
+ */
+function jokes_show_pair(array $jokes, string $aId, string $bId, string $promptId): ?array
+{
+    $byId = [];
+    foreach ($jokes as $joke) {
+        $byId[(string) $joke['id']] = $joke;
+    }
+    $a = $byId[$aId] ?? null;
+    $b = $byId[$bId] ?? null;
+    if (!is_array($a) || !is_array($b)) {
+        return null;
+    }
+    if ((string) $a['prompt_id'] !== $promptId || (string) $b['prompt_id'] !== $promptId) {
+        return null;
+    }
+
+    return ['a' => $a, 'b' => $b];
+}
+
 function jokes_enter(string $rawName, string $code, bool $adult): string
 {
     if (!$adult) {
@@ -1007,7 +1034,7 @@ function jokes_enter(string $rawName, string $code, bool $adult): string
     return '';
 }
 
-function jokes_submit(string $raterId, string $raterName, string $token, string $choice, ?int $score): string
+function jokes_submit(string $raterId, string $raterName, string $token, string $choice): string
 {
     $ip = jokes_ip_key();
     $opened = jokes_token_open($token);
@@ -1018,9 +1045,9 @@ function jokes_submit(string $raterId, string $raterName, string $token, string 
 
         return 'that pair expired. reload if this sticks.';
     }
-    $allowed = ['a', 'b', 'both_bad', 'skip', 'flag_a', 'flag_b'];
+    $allowed = ['a', 'b', 'both_bad', 'skip', 'flag', 'flag_a', 'flag_b'];
     if (!in_array($choice, $allowed, true)) {
-        return 'pick A, B, both bad, or skip.';
+        return 'pick one.';
     }
     if (!jokes_throttle('rate:' . $raterId, 200, 600, false) || !jokes_throttle('rateip:' . $ip, 600, 600, false)) {
         return 'slow down a little.';
@@ -1043,13 +1070,9 @@ function jokes_submit(string $raterId, string $raterName, string $token, string 
         return 'that pair is no longer in the pool.';
     }
 
-    $flagA = $choice === 'flag_a';
-    $flagB = $choice === 'flag_b';
+    $flagA = $choice === 'flag' || $choice === 'flag_a';
+    $flagB = $choice === 'flag' || $choice === 'flag_b';
     $stored = ($flagA || $flagB) ? 'flag' : $choice;
-    $keptScore = null;
-    if ($score !== null && $score >= 1 && $score <= 5 && ($stored === 'a' || $stored === 'b' || $stored === 'both_bad')) {
-        $keptScore = $score;
-    }
 
     jokes_throttle('rate:' . $raterId, 200, 600, true);
     jokes_throttle('rateip:' . $ip, 600, 600, true);
@@ -1067,7 +1090,6 @@ function jokes_submit(string $raterId, string $raterName, string $token, string 
         'text_b' => (string) $b['text'],
         'pair_key' => jokes_pair_key((string) $a['id'], (string) $b['id']),
         'choice' => $stored,
-        'score' => $keptScore,
         'flag_a' => $flagA,
         'flag_b' => $flagB,
     ]);
