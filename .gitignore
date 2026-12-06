@@ -2,5 +2,8 @@
 *.log
 *:Zone.Identifier
 ctf-model-lock/
+# joke pool, ratings, raters, and config live here and must stay untracked
 /data/*
 !/data/.htaccess
+projects/llm-training/jokes/config.php
+projects/llm-training/jokes/pool.jsonl

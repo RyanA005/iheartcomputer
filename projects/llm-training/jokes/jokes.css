@@ -1,0 +1,242 @@
+.jokes .red,
+.jokes .green {
+  margin: 0 0 0.8rem;
+}
+
+.jokes .prompt {
+  margin: 0 0 1rem;
+  max-width: 46rem;
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.jokes .prompt span {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #777;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jokes .pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.jokes .joke {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 1.25rem 1.35rem;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.jokes button.joke {
+  height: 100%;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.jokes .joke-a { border-color: #e10600; }
+.jokes .joke-b { border-color: #1a4fff; }
+
+.jokes button.joke-a:hover,
+.jokes button.joke-a:focus-visible {
+  box-shadow: 0 0 0 2px #e10600, 4px 4px 0 #000;
+  outline: none;
+}
+
+.jokes button.joke-b:hover,
+.jokes button.joke-b:focus-visible {
+  box-shadow: 0 0 0 2px #1a4fff, 4px 4px 0 #000;
+  outline: none;
+}
+
+.jokes .joke.picked,
+.jokes button.joke.picked,
+.jokes .act.picked {
+  border-color: #e10600;
+  background: #e10600;
+  color: #fff;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.jokes .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.jokes .act {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.jokes .act:hover,
+.jokes .act:focus-visible {
+  border-color: #e10600;
+  color: #e10600;
+  box-shadow: 3px 3px 0 #000;
+  outline: none;
+}
+
+.jokes .act-hot {
+  background: #e10600;
+  color: #fff;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.jokes .act-hot:hover,
+.jokes .act-hot:focus-visible {
+  background: #c10500;
+  color: #fff;
+  border-color: #000;
+}
+
+.jokes .count {
+  margin: 1rem 0 0;
+  color: #777;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jokes .count a {
+  color: #111;
+}
+
+.jokes .count a:hover {
+  color: #e10600;
+  text-decoration: none;
+}
+
+.jokes label.field {
+  display: block;
+  margin: 0 0 0.35rem;
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jokes input[type="text"],
+.jokes input[type="password"] {
+  display: block;
+  width: min(22rem, 100%);
+  margin: 0 0 0.9rem;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-size: 16px;
+}
+
+.jokes input[type="text"]:focus,
+.jokes input[type="password"]:focus {
+  outline: none;
+  border-color: #e10600;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.jokes .check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.9rem 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jokes .check input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
+.jokes input[type="file"] {
+  display: block;
+  margin: 1.1rem 0 0.2rem;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.jokes .kicker {
+  margin: 1.35rem 0 0.55rem;
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jokes .plain {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+}
+
+.jokes .plain li {
+  margin: 0.45rem 0;
+  font-size: 0.95rem;
+}
+
+.jokes .pct {
+  display: inline-block;
+  min-width: 3rem;
+  color: #e10600;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .jokes .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jokes .joke {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jokes .joke.picked,
+  .jokes .act.picked {
+    transition: none;
+  }
+}
