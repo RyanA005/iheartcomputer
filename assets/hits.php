@@ -174,6 +174,10 @@ function hits_should_skip(string $path): bool
     if ($path === '/admin' || str_starts_with($path, '/admin/')) {
         return true;
     }
+    // unlisted preference page; keep the path out of the public stats table
+    if ($path === '/projects/llm-training/jokes' || str_starts_with($path, '/projects/llm-training/jokes/')) {
+        return true;
+    }
     return false;
 }
 
