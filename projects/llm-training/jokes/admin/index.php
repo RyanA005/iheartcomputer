@@ -40,12 +40,8 @@ function jokes_admin_send(string $kind): void
                     }
                     $row = json_decode($line, true);
                     if (is_array($row)) {
-                        unset($row['score']);
-                        $json = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-                        if (is_string($json)) {
-                            echo $json, "\n";
-                            continue;
-                        }
+                        echo jokes_export_rating($row);
+                        continue;
                     }
                     echo $line, "\n";
                 }
@@ -53,13 +49,6 @@ function jokes_admin_send(string $kind): void
             }
             fclose($fh);
         }
-        exit;
-    }
-    if ($kind === 'raters') {
-        header('Content-Type: application/json; charset=utf-8');
-        header('Content-Disposition: attachment; filename="raters.json"');
-        $json = json_encode(jokes_load_raters(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        echo is_string($json) ? $json . "\n" : "{}\n";
         exit;
     }
     http_response_code(400);
@@ -79,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } elseif (isset($_POST['download'])) {
         $kind = (string) $_POST['download'];
-        if (!in_array($kind, ['pairwise', 'ratings', 'raters'], true)) {
+        if (!in_array($kind, ['pairwise', 'ratings'], true)) {
             $error = 'unknown export.';
         } else {
             jokes_admin_send($kind);
@@ -132,7 +121,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $authed = jokes_is_admin();
 $pool = $authed ? jokes_read_pool() : null;
 $ratings = $authed ? jokes_load_ratings() : [];
-$raters = $authed ? jokes_load_raters() : [];
 $board = ($authed && $pool !== null && $pool['ok']) ? jokes_leaderboard($pool['jokes'], $ratings) : [];
 $hasPrev = is_file(jokes_data_dir() . '/pool.prev.jsonl');
 
@@ -158,7 +146,7 @@ new_render_header(
             <input type="hidden" name="csrf" value="<?= jokes_h(jokes_csrf_token()) ?>">
             <label class="field" for="secret">admin secret</label>
             <input id="secret" type="password" name="secret" required autofocus autocomplete="current-password">
-            <p class="links"><button type="submit">enter</button></p>
+            <button class="act" type="submit">enter</button>
           </form>
         <?php else: ?>
           <?php $jokeCount = ($pool !== null && $pool['ok']) ? count($pool['jokes']) : 0; ?>
@@ -169,23 +157,19 @@ new_render_header(
           <p class="count">
             <?= (int) $jokeCount ?> jokes
             · <?= count($ratings) ?> ratings
-            · <?= count($raters) ?> raters
             · <a href="<?= jokes_h(jokes_base() . '/admin/?logout=1') ?>">log out</a>
           </p>
 
           <form method="post" action="<?= jokes_h(jokes_base() . '/admin/') ?>">
             <input type="hidden" name="csrf" value="<?= jokes_h(jokes_csrf_token()) ?>">
-            <p class="links">
-              <button type="submit" name="download" value="pairwise">pairwise</button>
-              <span class="sep">·</span>
-              <button type="submit" name="download" value="ratings">ratings</button>
-              <span class="sep">·</span>
-              <button type="submit" name="download" value="raters">raters</button>
-            </p>
+            <div class="acts">
+              <button class="act" type="submit" name="download" value="pairwise">pairwise</button>
+              <button class="act" type="submit" name="download" value="ratings">ratings</button>
+            </div>
           </form>
 
           <?php if ($board !== []): ?>
-            <p class="topic">top jokes</p>
+            <p class="kicker">top jokes</p>
             <ul class="plain">
               <?php foreach ($board as $row): ?>
                 <li><span class="pct"><?= (int) round(100 * (float) $row['rate']) ?>%</span> <?= jokes_h(jokes_clip((string) $row['text'], 180)) ?></li>
@@ -202,13 +186,13 @@ new_render_header(
               <input type="checkbox" name="confirm_replace" value="1" required>
               <span>replace the pool</span>
             </label>
-            <p class="links"><button type="submit">upload</button></p>
+            <button class="act" type="submit">upload</button>
           </form>
           <?php if ($hasPrev): ?>
             <form method="post" action="<?= jokes_h(jokes_base() . '/admin/') ?>">
               <input type="hidden" name="csrf" value="<?= jokes_h(jokes_csrf_token()) ?>">
               <input type="hidden" name="action" value="restore">
-              <p class="links"><button type="submit">restore previous</button></p>
+              <div class="acts"><button class="act" type="submit">restore previous</button></div>
             </form>
           <?php endif; ?>
         <?php endif; ?>

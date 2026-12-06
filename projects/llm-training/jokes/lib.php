@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Joke pair ratings. Files only: pool, append-only ratings, raters, throttle.
+ * Joke pair ratings. Files only: pool, append-only ratings, throttle.
  * No database. Data lives in data/jokes, which Apache denies.
  */
 
@@ -130,7 +130,7 @@ function jokes_secret_ok(string $secret): bool
 }
 
 /**
- * @return array{invite_code: string, admin_secret: string, configured: bool}
+ * @return array{admin_secret: string, configured: bool}
  */
 function jokes_config(): array
 {
@@ -148,21 +148,14 @@ function jokes_config(): array
         }
     }
 
-    $inviteEnv = getenv('JOKES_INVITE_CODE');
     $adminEnv = getenv('JOKES_ADMIN_SECRET');
-    $invite = is_string($inviteEnv) && $inviteEnv !== ''
-        ? $inviteEnv
-        : (string) ($file['invite_code'] ?? '');
     $admin = is_string($adminEnv) && $adminEnv !== ''
         ? $adminEnv
         : (string) ($file['admin_secret'] ?? '');
 
     $cfg = [
-        'invite_code' => $invite,
         'admin_secret' => $admin,
-        'configured' => jokes_secret_ok($invite)
-            && jokes_secret_ok($admin)
-            && !hash_equals(hash('sha256', $invite, true), hash('sha256', $admin, true)),
+        'configured' => jokes_secret_ok($admin),
     ];
 
     return $cfg;
@@ -225,6 +218,7 @@ function jokes_boot(): ?string
         return $dirError;
     }
     jokes_session_start();
+    jokes_ensure_rater();
 
     return null;
 }
@@ -275,41 +269,29 @@ function jokes_take_flash(): string
     return $msg;
 }
 
-/**
- * @return array{id: string, name: string}|null
- */
-function jokes_normalize_rater(string $raw): ?array
+function jokes_valid_rater(string $id): bool
 {
-    $name = trim(preg_replace('/\s+/', ' ', $raw) ?? '');
-    if ($name === '' || strlen($name) > 32) {
-        return null;
-    }
-    if (preg_match('/[\x00-\x1F\x7F]/', $name) === 1) {
-        return null;
-    }
-    $id = strtolower($name);
-    $id = preg_replace('/\s+/', '-', $id) ?? '';
-    $id = preg_replace('/[^a-z0-9._-]/', '', $id) ?? '';
-    $id = trim($id, '.-_');
-    if (strlen($id) < 2 || strlen($id) > 24) {
-        return null;
-    }
-
-    return ['id' => $id, 'name' => $name];
+    return preg_match('/^[a-f0-9]{32}$/', $id) === 1;
 }
 
-/**
- * @return array{id: string, name: string}|null
- */
-function jokes_rater(): ?array
+function jokes_ensure_rater(): string
 {
-    if (empty($_SESSION['adult']) || !is_string($_SESSION['rater_id'] ?? null)) {
-        return null;
+    $name = 'ihc_joke_rater';
+    $current = (string) ($_COOKIE[$name] ?? '');
+    if (jokes_valid_rater($current)) {
+        return $current;
     }
-    $id = $_SESSION['rater_id'];
-    $name = is_string($_SESSION['rater_name'] ?? null) ? $_SESSION['rater_name'] : $id;
+    $id = bin2hex(random_bytes(16));
+    setcookie($name, $id, [
+        'expires' => time() + 60 * 60 * 24 * 400,
+        'path' => jokes_base(),
+        'secure' => jokes_https(),
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    $_COOKIE[$name] = $id;
 
-    return ['id' => $id, 'name' => $name];
+    return $id;
 }
 
 function jokes_is_admin(): bool
@@ -700,7 +682,7 @@ function jokes_append_rating(array $row): string
             return 'error';
         }
         rewind($fh);
-        $rater = (string) ($row['rater_id'] ?? '');
+        $rater = (string) ($row['rater'] ?? '');
         $pair = (string) ($row['pair_key'] ?? '');
         while (($existing = fgets($fh)) !== false) {
             $existing = trim($existing);
@@ -711,7 +693,7 @@ function jokes_append_rating(array $row): string
             if (!is_array($decoded)) {
                 continue;
             }
-            if ((string) ($decoded['rater_id'] ?? '') === $rater && (string) ($decoded['pair_key'] ?? '') === $pair) {
+            if (jokes_rating_rater($decoded) === $rater && (string) ($decoded['pair_key'] ?? '') === $pair) {
                 return 'duplicate';
             }
         }
@@ -728,58 +710,25 @@ function jokes_append_rating(array $row): string
     }
 }
 
-function jokes_touch_rater(string $id, string $name): bool
+function jokes_rating_rater(array $rating): string
 {
-    return jokes_update_json(jokes_data_dir() . '/raters.json', function (array $data) use ($id, $name): array {
-        $now = time();
-        $current = $data[$id] ?? null;
-        if (!is_array($current)) {
-            $data[$id] = [
-                'id' => $id,
-                'name' => $name,
-                'created_ts' => $now,
-                'last_seen_ts' => $now,
-            ];
-        } else {
-            $current['last_seen_ts'] = $now;
-            if (!isset($current['name']) || !is_string($current['name']) || $current['name'] === '') {
-                $current['name'] = $name;
-            }
-            if (!isset($current['id'])) {
-                $current['id'] = $id;
-            }
-            $data[$id] = $current;
-        }
+    $rater = $rating['rater'] ?? $rating['rater_id'] ?? '';
 
-        return $data;
-    });
+    return is_string($rater) ? $rater : '';
 }
 
 /**
- * @return array<string, mixed>
+ * @param array<string, mixed> $row
  */
-function jokes_load_raters(): array
+function jokes_export_rating(array $row): string
 {
-    $path = jokes_data_dir() . '/raters.json';
-    if (!is_file($path)) {
-        return [];
+    if (jokes_rating_rater($row) !== '') {
+        $row['rater'] = jokes_rating_rater($row);
     }
-    $fh = fopen($path, 'rb');
-    if ($fh === false) {
-        return [];
-    }
-    try {
-        if (!flock($fh, LOCK_SH)) {
-            return [];
-        }
-        $raw = stream_get_contents($fh);
-        $data = is_string($raw) ? json_decode($raw, true) : null;
+    unset($row['score'], $row['rater_name'], $row['rater_id']);
+    $json = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
-        return is_array($data) ? $data : [];
-    } finally {
-        flock($fh, LOCK_UN);
-        fclose($fh);
-    }
+    return is_string($json) ? $json . "\n" : '';
 }
 
 function jokes_pair_key(string $a, string $b): string
@@ -826,7 +775,7 @@ function jokes_choose_pair(array $jokes, array $ratings, string $raterId, bool $
             continue;
         }
         $counts[$key] = ($counts[$key] ?? 0) + 1;
-        if ((string) ($rating['rater_id'] ?? '') === $raterId) {
+        if (jokes_rating_rater($rating) === $raterId) {
             $seen[$key] = true;
         }
     }
@@ -879,7 +828,7 @@ function jokes_rater_done(array $ratings, string $raterId): int
 {
     $n = 0;
     foreach ($ratings as $rating) {
-        if ((string) ($rating['rater_id'] ?? '') === $raterId) {
+        if (jokes_rating_rater($rating) === $raterId) {
             $n++;
         }
     }
@@ -895,7 +844,7 @@ function jokes_unseen_count(array $jokes, array $ratings, string $raterId): int
 {
     $seen = [];
     foreach ($ratings as $rating) {
-        if ((string) ($rating['rater_id'] ?? '') === $raterId) {
+        if (jokes_rating_rater($rating) === $raterId) {
             $seen[(string) ($rating['pair_key'] ?? '')] = true;
         }
     }
@@ -1000,41 +949,7 @@ function jokes_show_pair(array $jokes, string $aId, string $bId, string $promptI
     return ['a' => $a, 'b' => $b];
 }
 
-function jokes_enter(string $rawName, string $code, bool $adult): string
-{
-    if (!$adult) {
-        return 'check the 18+ box.';
-    }
-    $norm = jokes_normalize_rater($rawName);
-    if ($norm === null) {
-        return 'use a name with letters or numbers.';
-    }
-    $ip = jokes_ip_key();
-    if (!jokes_throttle('gatefail:' . $ip, 20, 600, false)) {
-        return 'too many tries. wait a bit.';
-    }
-    if (!jokes_same_secret($code, jokes_config()['invite_code'])) {
-        jokes_throttle('gatefail:' . $ip, 20, 600, true);
-
-        return 'wrong code.';
-    }
-    if (!jokes_throttle('gateok:' . $ip, 40, 3600, true)) {
-        return 'too many sign-ins from this network. wait a bit.';
-    }
-    if (!jokes_touch_rater($norm['id'], $norm['name'])) {
-        return 'could not save that name.';
-    }
-    jokes_throttle_clear('gatefail:' . $ip);
-    session_regenerate_id(true);
-    unset($_SESSION['csrf']);
-    $_SESSION['rater_id'] = $norm['id'];
-    $_SESSION['rater_name'] = $norm['name'];
-    $_SESSION['adult'] = true;
-
-    return '';
-}
-
-function jokes_submit(string $raterId, string $raterName, string $token, string $choice): string
+function jokes_submit(string $raterId, string $token, string $choice): string
 {
     $ip = jokes_ip_key();
     $opened = jokes_token_open($token);
@@ -1079,8 +994,7 @@ function jokes_submit(string $raterId, string $raterName, string $token, string 
 
     $result = jokes_append_rating([
         'ts' => time(),
-        'rater_id' => $raterId,
-        'rater_name' => $raterName,
+        'rater' => $raterId,
         'prompt_id' => (string) $a['prompt_id'],
         'prompt' => (string) $a['prompt'],
         'topic' => (string) $a['topic'],
@@ -1096,7 +1010,6 @@ function jokes_submit(string $raterId, string $raterName, string $token, string 
     if ($result === 'error') {
         return 'could not save that rating.';
     }
-    jokes_touch_rater($raterId, $raterName);
 
     return '';
 }
@@ -1147,7 +1060,7 @@ function jokes_pairwise_jsonl(array $ratings): string
             'prompt' => (string) ($rating['prompt'] ?? ''),
             'chosen' => $chosen,
             'rejected' => $rejected,
-            'rater' => (string) ($rating['rater_id'] ?? ''),
+            'rater' => jokes_rating_rater($rating),
             'ts' => (int) ($rating['ts'] ?? 0),
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         if (is_string($line)) {

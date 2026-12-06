@@ -19,16 +19,12 @@ if (!is_dir($dir) && !@mkdir($dir, 0770, true) && !is_dir($dir)) {
 
 $configPath = $dir . '/config.php';
 if (!is_file($configPath)) {
-    $invite = getenv('JOKES_INVITE_CODE');
     $admin = getenv('JOKES_ADMIN_SECRET');
-    if (!is_string($invite) || $invite === '') {
-        $invite = bin2hex(random_bytes(12));
-    }
     if (!is_string($admin) || $admin === '') {
         $admin = bin2hex(random_bytes(18));
     }
-    if (!jokes_secret_ok($invite) || !jokes_secret_ok($admin) || hash_equals(hash('sha256', $invite, true), hash('sha256', $admin, true))) {
-        fwrite(STDERR, "invite code and admin secret must differ and be at least 12 characters\n");
+    if (!jokes_secret_ok($admin)) {
+        fwrite(STDERR, "admin secret must be at least 12 characters\n");
         exit(1);
     }
     $php = <<<PHP
@@ -40,19 +36,17 @@ if (PHP_SAPI !== 'cli' && realpath((string) (\$_SERVER['SCRIPT_FILENAME'] ?? '')
 }
 
 return [
-    'invite_code' => %s,
     'admin_secret' => %s,
 ];
 
 PHP;
-    $body = sprintf($php, var_export($invite, true), var_export($admin, true));
+    $body = sprintf($php, var_export($admin, true));
     if (file_put_contents($configPath, $body) === false) {
         fwrite(STDERR, "could not write config\n");
         exit(1);
     }
     @chmod($configPath, 0600);
     echo "wrote config\n";
-    echo "invite code: $invite\n";
     echo "admin secret: $admin\n";
 } else {
     echo "config already exists\n";

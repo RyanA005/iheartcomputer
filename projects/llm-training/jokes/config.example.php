@@ -6,6 +6,5 @@ if (PHP_SAPI !== 'cli' && realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? ''))
 }
 
 return [
-    'invite_code' => 'replace-me',
     'admin_secret' => 'replace-me-too',
 ];
