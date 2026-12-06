@@ -88,22 +88,18 @@ new_render_header(
           <p class="muted"><?= $done === 0 && $pool['jokes'] === [] ? 'no jokes loaded yet.' : "you're caught up." ?></p>
           <p class="count"><?= (int) $done ?> rated</p>
         <?php else: ?>
-          <?php
-            $topic = trim((string) $pair['a']['topic']);
-            $topicLine = $topic !== '' ? 'topic: ' . $topic : (string) $pair['a']['prompt'];
-          ?>
-          <p class="topic"><?= jokes_h($topicLine) ?></p>
+          <p class="prompt"><span>prompt</span><?= jokes_h((string) $pair['a']['prompt']) ?></p>
           <form id="rate-form" method="post" action="<?= jokes_h(jokes_base() . '/') ?>"<?= $confirm ? '' : ' data-keys="1"' ?>>
             <input type="hidden" name="csrf" value="<?= jokes_h(jokes_csrf_token()) ?>">
             <input type="hidden" name="action" value="rate">
             <input type="hidden" name="pair" value="<?= jokes_h(jokes_token_sign((string) $pair['a']['id'], (string) $pair['b']['id'], (string) $pair['a']['prompt_id'], $rater)) ?>">
             <div class="pair">
               <?php if ($confirm): ?>
-                <div class="joke"><?= jokes_h((string) $pair['a']['text']) ?></div>
-                <div class="joke"><?= jokes_h((string) $pair['b']['text']) ?></div>
+                <div class="joke joke-a"><?= jokes_h((string) $pair['a']['text']) ?></div>
+                <div class="joke joke-b"><?= jokes_h((string) $pair['b']['text']) ?></div>
               <?php else: ?>
-                <button class="joke" type="submit" name="choice" value="a"><?= jokes_h((string) $pair['a']['text']) ?></button>
-                <button class="joke" type="submit" name="choice" value="b"><?= jokes_h((string) $pair['b']['text']) ?></button>
+                <button class="joke joke-a" type="submit" name="choice" value="a"><?= jokes_h((string) $pair['a']['text']) ?></button>
+                <button class="joke joke-b" type="submit" name="choice" value="b"><?= jokes_h((string) $pair['b']['text']) ?></button>
               <?php endif; ?>
             </div>
             <div class="acts">

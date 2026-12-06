@@ -3,12 +3,23 @@
   margin: 0 0 0.8rem;
 }
 
-.jokes .topic {
-  margin: 0 0 0.85rem;
+.jokes .prompt {
+  margin: 0 0 1rem;
+  max-width: 46rem;
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.jokes .prompt span {
+  display: block;
+  margin-bottom: 0.2rem;
   color: #777;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .jokes .pair {
@@ -43,14 +54,23 @@
   -webkit-appearance: none;
 }
 
-.jokes button.joke:hover,
-.jokes button.joke:focus-visible {
-  border-color: #e10600;
-  box-shadow: 4px 4px 0 #000;
+.jokes .joke-a { border-color: #e10600; }
+.jokes .joke-b { border-color: #1a4fff; }
+
+.jokes button.joke-a:hover,
+.jokes button.joke-a:focus-visible {
+  box-shadow: 0 0 0 2px #e10600, 4px 4px 0 #000;
+  outline: none;
+}
+
+.jokes button.joke-b:hover,
+.jokes button.joke-b:focus-visible {
+  box-shadow: 0 0 0 2px #1a4fff, 4px 4px 0 #000;
   outline: none;
 }
 
 .jokes .joke.picked,
+.jokes button.joke.picked,
 .jokes .act.picked {
   border-color: #e10600;
   background: #e10600;
