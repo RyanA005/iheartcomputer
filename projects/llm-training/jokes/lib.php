@@ -1007,6 +1007,9 @@ function jokes_submit(string $raterId, string $token, string $choice): string
         'flag_a' => $flagA,
         'flag_b' => $flagB,
     ]);
+    if ($result === 'duplicate') {
+        return 'already rated.';
+    }
     if ($result === 'error') {
         return 'could not save that rating.';
     }
