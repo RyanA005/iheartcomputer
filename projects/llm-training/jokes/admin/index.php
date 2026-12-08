@@ -57,7 +57,6 @@ function jokes_admin_send(string $kind): void
 }
 
 $error = '';
-$notice = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!jokes_csrf_ok()) {
         $error = 'reload the page and try again.';
@@ -73,46 +72,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             jokes_admin_send($kind);
         }
-    } elseif ((string) ($_POST['action'] ?? '') === 'restore') {
-        if (!jokes_restore_pool()) {
-            $error = 'no previous pool to restore.';
-        } else {
-            $notice = 'restored.';
-        }
-    } elseif ((string) ($_POST['action'] ?? '') === 'upload') {
-        $ip = jokes_ip_key();
-        if (!jokes_throttle('upload:' . $ip, 15, 3600, false)) {
-            $error = 'too many uploads. wait a bit.';
-        } elseif ((string) ($_POST['confirm_replace'] ?? '') !== '1') {
-            $error = 'check the box to replace the pool.';
-        } elseif ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 2_500_000) {
-            $error = 'file is too big.';
-        } else {
-            $file = $_FILES['pool'] ?? null;
-            $uploadError = is_array($file) ? (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
-            if ($uploadError === UPLOAD_ERR_INI_SIZE || $uploadError === UPLOAD_ERR_FORM_SIZE) {
-                $error = 'file is too big.';
-            } elseif ($uploadError !== UPLOAD_ERR_OK || !is_array($file) || !is_string($file['tmp_name'] ?? null) || !is_uploaded_file($file['tmp_name'])) {
-                $error = 'upload failed.';
-            } else {
-                $size = filesize($file['tmp_name']);
-                if ($size === false || $size > 2_000_000) {
-                    $error = 'file is too big (max 2 MB).';
-                } else {
-                    $raw = file_get_contents($file['tmp_name']);
-                    $parsed = is_string($raw) ? jokes_parse_pool($raw) : ['ok' => false, 'error' => 'could not read the upload.', 'jokes' => []];
-                    if (!$parsed['ok']) {
-                        $error = $parsed['error'];
-                    } elseif (!jokes_throttle('upload:' . $ip, 15, 3600, true)) {
-                        $error = 'too many uploads. wait a bit.';
-                    } elseif (!jokes_save_pool($parsed['jokes'])) {
-                        $error = 'could not save the pool.';
-                    } else {
-                        $notice = 'replaced.';
-                    }
-                }
-            }
-        }
     } else {
         $error = 'unknown action.';
     }
@@ -122,7 +81,6 @@ $authed = jokes_is_admin();
 $pool = $authed ? jokes_read_pool() : null;
 $ratings = $authed ? jokes_load_ratings() : [];
 $board = ($authed && $pool !== null && $pool['ok']) ? jokes_leaderboard($pool['jokes'], $ratings) : [];
-$hasPrev = is_file(jokes_data_dir() . '/pool.prev.jsonl');
 
 require jokes_repo_root() . '/assets/_layout.php';
 
@@ -136,9 +94,6 @@ new_render_header(
       <div class="jokes">
         <?php if ($error !== ''): ?>
           <p class="red"><?= jokes_h($error) ?></p>
-        <?php endif; ?>
-        <?php if ($notice !== ''): ?>
-          <p class="green"><?= jokes_h($notice) ?></p>
         <?php endif; ?>
 
         <?php if (!$authed): ?>
@@ -175,25 +130,6 @@ new_render_header(
                 <li><span class="pct"><?= (int) round(100 * (float) $row['rate']) ?>%</span> <?= jokes_h(jokes_clip((string) $row['text'], 180)) ?></li>
               <?php endforeach; ?>
             </ul>
-          <?php endif; ?>
-
-          <form method="post" action="<?= jokes_h(jokes_base() . '/admin/') ?>" enctype="multipart/form-data">
-            <input type="hidden" name="csrf" value="<?= jokes_h(jokes_csrf_token()) ?>">
-            <input type="hidden" name="action" value="upload">
-            <input type="hidden" name="MAX_FILE_SIZE" value="2000000">
-            <input type="file" name="pool" accept=".jsonl,text/plain,application/jsonl" required>
-            <label class="check">
-              <input type="checkbox" name="confirm_replace" value="1" required>
-              <span>replace the pool</span>
-            </label>
-            <button class="act" type="submit">upload</button>
-          </form>
-          <?php if ($hasPrev): ?>
-            <form method="post" action="<?= jokes_h(jokes_base() . '/admin/') ?>">
-              <input type="hidden" name="csrf" value="<?= jokes_h(jokes_csrf_token()) ?>">
-              <input type="hidden" name="action" value="restore">
-              <div class="acts"><button class="act" type="submit">restore previous</button></div>
-            </form>
           <?php endif; ?>
         <?php endif; ?>
       </div>
