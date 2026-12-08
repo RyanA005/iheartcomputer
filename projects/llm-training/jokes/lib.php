@@ -1164,16 +1164,9 @@ function jokes_head(string $cssExtra = ''): string
 
 function jokes_admin_login(string $secret): string
 {
-    $ip = jokes_ip_key();
-    if (!jokes_throttle('adminfail:' . $ip, 8, 900, false)) {
-        return 'too many tries. wait a bit.';
-    }
     if (!jokes_same_secret($secret, jokes_config()['admin_secret'])) {
-        jokes_throttle('adminfail:' . $ip, 8, 900, true);
-
         return 'wrong secret.';
     }
-    jokes_throttle_clear('adminfail:' . $ip);
     session_regenerate_id(true);
     unset($_SESSION['csrf']);
     $_SESSION['jokes_admin'] = true;
