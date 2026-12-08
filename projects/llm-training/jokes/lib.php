@@ -1134,7 +1134,7 @@ function jokes_leaderboard(array $jokes, array $ratings): array
         return $b['wins'] <=> $a['wins'];
     });
 
-    return array_slice($rows, 0, 20);
+    return $rows;
 }
 
 function jokes_clip(string $text, int $max): string

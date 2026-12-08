@@ -125,11 +125,29 @@ new_render_header(
 
           <?php if ($board !== []): ?>
             <p class="kicker">top jokes</p>
-            <ul class="plain">
-              <?php foreach ($board as $row): ?>
-                <li><span class="pct"><?= (int) round(100 * (float) $row['rate']) ?>%</span> <?= jokes_h(jokes_clip((string) $row['text'], 180)) ?></li>
+            <ul class="plain" id="joke-list">
+              <?php foreach ($board as $i => $row): ?>
+                <li<?= $i >= 20 ? ' hidden' : '' ?>>
+                  <span class="pct"><?= (int) round(100 * (float) $row['rate']) ?>%</span>
+                  <span class="joke-text"><?= jokes_h((string) $row['text']) ?></span>
+                </li>
               <?php endforeach; ?>
             </ul>
+            <?php if (count($board) > 20): ?>
+              <button class="act" type="button" id="load-more">load more</button>
+              <script>
+                (function () {
+                  var list = document.getElementById('joke-list');
+                  var btn = document.getElementById('load-more');
+                  if (!list || !btn) return;
+                  btn.addEventListener('click', function () {
+                    var hidden = list.querySelectorAll('li[hidden]');
+                    for (var i = 0; i < 20 && i < hidden.length; i++) hidden[i].hidden = false;
+                    if (!list.querySelector('li[hidden]')) btn.hidden = true;
+                  });
+                })();
+              </script>
+            <?php endif; ?>
           <?php endif; ?>
         <?php endif; ?>
       </div>
