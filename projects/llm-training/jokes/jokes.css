@@ -132,6 +132,17 @@
   text-transform: uppercase;
 }
 
+.jokes .note {
+  margin: 2.5rem 0 0;
+  max-width: 36rem;
+  color: #777;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .jokes .count a {
   color: #111;
 }
