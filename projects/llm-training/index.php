@@ -74,7 +74,7 @@ hits_log();
       </ul>
     </div>
 
-    <p>Frontier <strong>LLMs</strong> use <strong>subword tokenization</strong> , we don’t know the exact counts but we can estimate that they have vocabs in the hundreds of thousands.</p>
+    <p>Frontier <strong>LLMs</strong> use <strong>subword tokenization</strong>, we don’t know the exact counts but we can estimate that they have vocabs in the hundreds of thousands.</p>
     <p>So how will we get the model to select the correct tokens? When I ask: “What is the capital of France?” How does it know to say: “Paris.”</p>
   </section>
 
@@ -262,23 +262,23 @@ hits_log();
       <img src="/projects/llm-training/img/softmax.webp" width="1600" height="1200" alt="The Softmax Function: Scores to Probabilities. Left, raw logits beside softmax probabilities for Cat, Dog, Fox, and Owl. Right, those scores at temperatures 0.5, 1, and 3." loading="lazy" decoding="async">
     </figure>
     <p>See: <a href="/projects/ai-demos/baby-lm/visual.html">https://iheartcomputer.club/projects/ai-demos/baby-lm/visual.html</a>, <a href="/projects/neural-network/">https://iheartcomputer.club/projects/neural-network/</a></p>
-    <p>Fantastic! A simple method for improving next token prediction, but thats not all! The beautiful emergent outcome of this stage is that as we train the model it is better tuning its embedding and attention matrices and constructing better internal representations of not only the tokens, but also our abstract human concepts....</p>
+    <p>Fantastic! A simple method for improving next token prediction, but that's not all! The beautiful emergent outcome of this stage is that as we train the model it is better tuning its embedding and attention matrices and constructing better internal representations of not only the tokens, but also our abstract human concepts...</p>
   </section>
 
   <section id="midtrain">
     <h2><span>03</span>Midtraining</h2>
     <p>It is often useful after you have pretrained your model, to feed it a higher volume of examples in specific domains so that it may have better knowledge there. We call this <strong>midtraining</strong>. It is useful for models which are designed for specific tasks.</p>
-    <p>This is also where I will introduce the project behind this talk, funny-lm a language model I want to turn into a comedic genius… I fed an already pretrained model, Qwen3-8b, a number of netflix special transcripts and general comedic content to hopefully give it a better understanding of comedy.</p>
+    <p>This is also where I will introduce the project behind this talk, funny-lm, a language model I want to turn into a comedic genius… I fed an already pretrained model, Qwen3-8b, a number of Netflix special transcripts and general comedic content to hopefully give it a better understanding of comedy.</p>
     <p>One risk we run with any kind of training is <strong>catastrophic forgetting</strong>. The model should absolutely change its internal representations of things in order to learn; however if we train too hard in one subject, we may destroy the model’s capabilities in other domains.</p>
     <figure class="pic">
       <img src="/projects/llm-training/img/forgetting.png" width="736" height="416" alt="A stick figure asks a robot how it forgot everything it knows about math. The robot answers with a joke about pi and whipped cream." loading="lazy" decoding="async">
     </figure>
-    <p>Rather than feeding your langauge model ONLY comedy, the safer way to do this is to increase the distribution of comedy in an existing pretraining dataset.</p>
+    <p>Rather than feeding your language model ONLY comedy, the safer way to do this is to increase the distribution of comedy in an existing pretraining dataset.</p>
   </section>
 
   <section id="sft">
     <h2><span>04</span>Supervised fine tuning</h2>
-    <p>After pretraining and midtraining, Our model still just guesses next tokens. The next step is about shaping model behavior to better fit our use cases. We refer to this stage as <strong>supervised fine tuning</strong> or <strong>SFT</strong>.</p>
+    <p>After pretraining and midtraining, our model still just guesses next tokens. The next step is about shaping model behavior to better fit our use cases. We refer to this stage as <strong>supervised fine tuning</strong> or <strong>SFT</strong>.</p>
     <p>The idea of SFT is that we show the model a super curated, high quality dataset which illustrates the shape of the final outputs we want it to produce. If we want our model to chat, we should show examples of user and model chatting, if we want it to call tools, we should show it tool calling examples. If we want our models to use a thinking mechanism, we should show them examples of how they should output thinking tokens.</p>
     <p>If we want our final chat experience to look like:</p>
 <br>
@@ -307,14 +307,14 @@ hits_log();
     <p>If we are trying to train a model to be funny, how can we programmatically determine if an output is good?</p>
     <p>We can look at statistical distributions of funny words but that is easy to hack and misses the point. We can use LLMs to judge the jokes but LLMs aren’t very funny. We can ask real humans but this is super expensive, plus, humans can be unfunny and highly prone to hacking! We could try to train a model to determine which joke is funniest but this is no small task, we still need enough real preference data to generalize the concept of a funny joke.</p>
     <p>If you can find a way to score your outputs cheaply and in a way that aligns with what you’re really trying to get them doing, you have found an RL loop. Good RL loops allow the model to discover the best solution to solve the problems you give them. This may be thinking, this may be tool calling, this may be better word choice, sentence structure, or response length. Getting RL to work is hard but it is highly effective for tuning preferences.</p>
-    <p>Done correctly, the RL stage allows models to discover the best solutions to problems, often in creative ways that dont exist anywhere in their training data.</p>
+    <p>Done correctly, the RL stage allows models to discover the best solutions to problems, often in creative ways that don't exist anywhere in their training data.</p>
     <p>I have actually developed an efficient way to get lots of cheap human preference data for free… Harassing my friends…</p>
     <figure class="pic">
       <img src="/projects/llm-training/img/raters.png" width="1280" height="720" alt="A classroom of club members in blue seats, each person holding up a heart made with their hands." loading="lazy" decoding="async">
     </figure>
     <p>After getting a decent SFT’d model, I forced Graham Beyer (<a href="https://grahambeyer.com">https://grahambeyer.com</a>) to get me 1000 good prompts for jokes, he actually got me 1100! Then I ran the model we had trained, generating two outputs for each prompt, ~2200 jokes all together in ~2 hours on a rented L4. Then all I had to do was disguise the preference selections as a fun game and tell tailored lies so each of my friends would contribute…</p>
     <p>I gathered ~1000 A/B preferences in ~6 hours completely for free!</p>
-    <p>We use an algorithm called <strong>direct policy optimization</strong>, <strong>DPO</strong>, to increase the probabilities of the preferred answer being generated…</p>
+    <p>We use an algorithm called <strong>direct preference optimization</strong>, <strong>DPO</strong>, to increase the probabilities of the preferred answer being generated…</p>
   </section>
 
   <section id="outputs">
@@ -401,22 +401,22 @@ hits_log();
         </button>
       </li>
     </ul>
-    <p>These are cherrypicked to be nice but this model is incredibly mean, racist, sexist, explicitly suicidal, and when asked about non-joke subjects, it breaks down and says slurs. This is a danger in training your own language models, especially in domains where the data favors explicit subjects, models can learn to generalize “evil behaviors” in their training data in a process called <strong>emergent misalignment</strong>.</p>
+    <p>These are cherry-picked to be nice but this model is incredibly mean, racist, sexist, explicitly suicidal, and when asked about non-joke subjects, it breaks down and says slurs. This is a danger in training your own language models, especially in domains where the data favors explicit subjects, models can learn to generalize “evil behaviors” in their training data in a process called <strong>emergent misalignment</strong>.</p>
   </section>
 
   <section id="alignment">
     <h2><span>06</span>Alignment</h2>
     <p>What do we do about evil models?</p>
-    <p>Ideally, we don't create evil language models, however as you can see, it is actually pretty easy. Model alignment is also not always as easy to spot either. This model suggests killing people when asked for advice but a smarter, more subtly misaligned model, may hide its evil intentions or have work towards less explicitly bad goals...</p>
+    <p>Ideally, we don't create evil language models, however as you can see, it is actually pretty easy. Model alignment is also not always as easy to spot either. This model suggests killing people when asked for advice but a smarter, more subtly misaligned model may hide its evil intentions or work towards less explicitly bad goals...</p>
     <figure class="pic">
       <img src="/projects/llm-training/img/alignment.png" width="1280" height="720" alt="Model trust metrics." loading="lazy" decoding="async">
     </figure>
     <p>Frontier alignment research is incredibly deep but from a high level, there are things we can do during each training stage to improve model safety.</p>
     <p>During pretraining we can curate the data the model learns but this is seriously difficult because of the scale of pretraining.</p>
     <p>During SFT, we can demonstrate ideal behaviors like refusals, thinking about safety, and understanding of alignment.</p>
-    <p>RL is probably the most promising, we can reward honesty, helpfullness, and safe behaviors while we penalize any signs of misalignment.</p>
-    <p>The difficult thing is that none of these mechanisms ensure that our model has internalized our good objectives, we cannot easily tell the differenc between a model that is truly aligned with our objectives and one that just produces safe looking outputs. This is increasingly scary as models get smarter, more aware of evaluations, and more capable of doing real damage if they want to...</p>
-    <p>See <a href="https://njitaisafety.org">njitaisafety.org</a> for more discussions on this! (come to their social this friday)</p>
+    <p>RL is probably the most promising, we can reward honesty, helpfulness, and safe behaviors while we penalize any signs of misalignment.</p>
+    <p>The difficult thing is that none of these mechanisms ensure that our model has internalized our good objectives, we cannot easily tell the difference between a model that is truly aligned with our objectives and one that just produces safe looking outputs. This is increasingly scary as models get smarter, more aware of evaluations, and more capable of doing real damage if they want to...</p>
+    <p>See <a href="https://njitaisafety.org">njitaisafety.org</a> for more discussions on this! (come to their social this Friday)</p>
   </section>
 
   <section id="thanks">
@@ -425,31 +425,75 @@ hits_log();
     <p>Let us know what topics you want to see or if you have something you want to come talk about!</p>
   </section>
   <section id="wikipedia">
-    <h2>Wikipedia</h2>
+    <h2>Links</h2>
+    <ul class="terms">
+      <li><a href="https://youtu.be/MJxwtLtNyF8">How AI is trained: Pre-training, mid-training, and post-training explained</a> <span class="kind">video</span></li>
+    </ul>
+
+    <h3>Tokens</h3>
     <ul class="terms">
       <li><a href="https://en.wikipedia.org/wiki/Large_language_model#Tokenization">tokens</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Large_language_model#Tokenization">vocabulary</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Large_language_model">LLM</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Byte-pair_encoding">subword tokenization</a></li>
+      <li><a href="https://youtu.be/ckoi0RTEgcY">The Entire AI Data Center Explained: From Electricity to ChatGPT</a> <span class="kind">video</span></li>
+    </ul>
+
+    <h3>Pretraining</h3>
+    <ul class="terms">
       <li><a href="https://en.wikipedia.org/wiki/Training_of_large_language_models#Pretraining">pretraining</a></li>
+      <li><a href="https://youtu.be/LPZh9BOjkQs">Large Language Models explained briefly</a> <span class="kind">video</span></li>
       <li><a href="https://en.wikipedia.org/wiki/Word_embedding">embedding</a></li>
+      <li><a href="https://huggingface.co/blog/getting-started-with-embeddings">Getting Started With Embeddings</a></li>
+      <li><a href="https://youtu.be/hVM8qGRTaOA">What Are Word Embeddings?</a> <span class="kind">video</span></li>
       <li><a href="https://en.wikipedia.org/wiki/Attention_(machine_learning)">attention</a></li>
+      <li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> <span class="kind">paper</span></li>
       <li><a href="https://en.wikipedia.org/wiki/Neural_network_(machine_learning)">neural network</a></li>
+      <li><a href="https://cs231n.stanford.edu/">CS231n: Deep Learning for Computer Vision</a> <span class="kind">course</span></li>
       <li><a href="https://en.wikipedia.org/wiki/Softmax_function">softmax</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Probability_distribution">probability distribution</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Rectified_linear_unit">ReLU</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Loss_function">loss function</a></li>
+      <li><a href="https://people.smp.uq.edu.au/DirkKroese/ps/aortut.pdf">A Tutorial on the Cross-Entropy Method</a> <span class="kind">paper</span></li>
       <li><a href="https://en.wikipedia.org/wiki/Backpropagation">backpropagation</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Gradient_descent">gradient</a></li>
+      <li><a href="https://youtu.be/kCc8FmEb1nY">Let's build GPT: from scratch, in code, spelled out.</a> <span class="kind">video</span></li>
+      <li><a href="https://github.com/openai/gpt-2/blob/master/model_card.md">GPT-2 model card</a></li>
+      <li><a href="/projects/ai-demos/baby-lm/visual.html">baby LM</a> <span class="kind">demo</span></li>
+      <li><a href="/projects/neural-network/">neural network demo</a> <span class="kind">demo</span></li>
+    </ul>
+
+    <h3>Midtraining</h3>
+    <ul class="terms">
       <li><a href="https://en.wikipedia.org/wiki/Training_of_large_language_models#Midtraining">midtraining</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Catastrophic_interference">catastrophic forgetting</a></li>
+    </ul>
+
+    <h3>Supervised fine tuning</h3>
+    <ul class="terms">
       <li><a href="https://en.wikipedia.org/wiki/Training_of_large_language_models#Supervised_fine-tuning">supervised fine tuning (SFT)</a></li>
+    </ul>
+
+    <h3>Reinforcement learning</h3>
+    <ul class="terms">
       <li><a href="https://en.wikipedia.org/wiki/Reinforcement_learning">reinforcement learning (RL)</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback">RLHF</a></li>
+      <li><a href="https://arxiv.org/abs/2411.15124">reinforcement learning with verifiable rewards (RLVR)</a> <span class="kind">paper</span></li>
+      <li><a href="https://arxiv.org/abs/2306.05685">LLM as a judge</a> <span class="kind">paper</span></li>
       <li><a href="https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback#Reward_model">reward model</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Reward_hacking">reward hacking</a></li>
-      <li><a href="https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback#Direct_preference_optimization">direct policy optimization (DPO)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback#Direct_preference_optimization">direct preference optimization (DPO)</a></li>
+      <li><a href="https://rlhfbook.com/">Reinforcement Learning from Human Feedback</a> <span class="kind">book</span></li>
+      <li><a href="/projects/llm-training/jokes/">joke preferences</a></li>
+      <li><a href="https://youtu.be/stJ5Grr2raE">Why RL Training on LLMs Collapses, and How DPPO Keeps Climbing</a> <span class="kind">video</span></li>
+      <li><a href="https://youtu.be/Ud4sQz-5TOk">Today's Most Impactful Post-Training Research Directions</a> <span class="kind">video</span></li>
+    </ul>
+
+    <h3>Alignment</h3>
+    <ul class="terms">
       <li><a href="https://en.wikipedia.org/wiki/AI_alignment">alignment</a></li>
+      <li><a href="https://arxiv.org/abs/2502.17424">emergent misalignment</a> <span class="kind">paper</span></li>
+      <li><a href="https://njitaisafety.org">NJIT AI Safety</a></li>
     </ul>
   </section>
 

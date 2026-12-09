@@ -152,7 +152,7 @@ new_render_header(
           </script>
         <?php endif; ?>
         <p>This is highly experimental. Jokes may be offensive, nonsensical, or both. Human feedback is how we extract the good responses and reward them.</p>
-        <p>select the joke you like more, say both suck, skip, or flag if you think its too far...</p>
+        <p>Select the joke you like more, say both suck, skip, or flag if you think it's too far...</p>
       </div>
 
 <?php jokes_end(); ?>
