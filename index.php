@@ -41,17 +41,17 @@ HTML);
       <div class="panel band" style="padding: 1.1rem 1.1rem 1.1rem 1.25rem; margin-bottom: 2rem;">
         <div>
           <span class="upper red" style="display: block; font-size: 0.75rem; margin-bottom: 0.35rem;">next meeting</span>
-          <strong class="upper" style="display: block; font-size: 1.35rem; line-height: 1.15;">The FULL LLM Training Pipeline</strong>
+          <strong class="upper" style="display: block; font-size: 1.35rem; line-height: 1.15;">AFTER WINTER BREAK</strong>
         </div>
         <ul class="upper" style="list-style: none; margin: 0; padding: 0; font-size: 0.85rem;">
-          <li style="margin: 0.15rem 0;">date/time: 12/9 - 2:30pm</li>
-          <li style="margin: 0.15rem 0;">room: GITC 3600</li>
+          <li style="margin: 0.15rem 0;">date/time: NA</li>
+          <li style="margin: 0.15rem 0;">room: NA</li>
         </ul>
         <p style="margin: 0; font-size: 0.9rem; color: #333;">
-          How LLMs work, how we train them, the math, computer science, and philosophy... Live training the FUNNIEST LLM of all time...
+          We're off for the holidays, feel free to message us with any questions, requests, or ideas!
         </p>
         <p class="upper">
-          DO NOT MISS IT...
+          SEE YOU SOON....
         </p>
       </div>
 
